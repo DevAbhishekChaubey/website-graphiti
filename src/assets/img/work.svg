@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 500">
+<ellipse cx="320" cy="470" rx="260" ry="18" fill="#0b1f3a" opacity=".2"/>
+<circle cx="330" cy="230" r="200" fill="#ffffff" opacity=".12"/>
+<!-- back card -->
+<g transform="translate(120 120) rotate(-8)"><rect width="250" height="300" rx="24" fill="#ffb020"/><rect x="24" y="28" width="120" height="12" rx="6" fill="#0b1f3a"/><rect x="24" y="52" width="80" height="9" rx="4.5" fill="#0b1f3a" opacity=".45"/></g>
+<!-- middle card -->
+<g transform="translate(190 100) rotate(3)"><rect width="250" height="300" rx="24" fill="#12b5a5"/><rect x="24" y="28" width="140" height="12" rx="6" fill="#0b1f3a"/><rect x="24" y="52" width="90" height="9" rx="4.5" fill="#0b1f3a" opacity=".45"/></g>
+<!-- front card -->
+<g transform="translate(250 90) rotate(9)">
+<rect width="260" height="310" rx="24" fill="#ffffff"/>
+<rect x="24" y="26" width="90" height="26" rx="13" fill="#e6efff"/><rect x="36" y="35" width="66" height="8" rx="4" fill="#1e56d0"/>
+<rect x="24" y="70" width="180" height="13" rx="6.5" fill="#0b1f3a"/>
+<rect x="24" y="92" width="130" height="9" rx="4.5" fill="#9fb3cf"/>
+<g><rect x="30" y="200" width="28" height="60" rx="6" fill="#86bdf7"/><rect x="68" y="170" width="28" height="90" rx="6" fill="#1e56d0"/><rect x="106" y="186" width="28" height="74" rx="6" fill="#86bdf7"/><rect x="144" y="140" width="28" height="120" rx="6" fill="#ffb020"/><rect x="182" y="156" width="28" height="104" rx="6" fill="#12b5a5"/></g>
+<line x1="24" y1="270" x2="236" y2="270" stroke="#e0e8f7" stroke-width="3"/>
+<rect x="24" y="282" width="110" height="9" rx="4.5" fill="#c9d6e8"/>
+</g>
+<!-- ribbon badge -->
+<g transform="translate(470 70)"><circle cx="40" cy="40" r="40" fill="#ff6b4a"/><circle cx="40" cy="40" r="26" fill="none" stroke="#ffffff" stroke-width="4"/><path d="M28 40 l8 8 16 -16" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 72 L12 108 L32 98 L40 116 L44 78Z" fill="#ff6b4a"/><path d="M60 72 L68 108 L48 98 L40 116 L36 78Z" fill="#e5553a"/></g>
+<g fill="#ffd27a"><path d="M90 90 l6 14 14 6 -14 6 -6 14 -6 -14 -14 -6 14 -6z"/><path d="M580 300 l4 9 9 4 -9 4 -4 9 -4 -9 -9 -4 9 -4z"/></g>
+</svg>

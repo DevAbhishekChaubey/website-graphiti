@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 500">
+<defs>
+<linearGradient id="scr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#eef3ff"/></linearGradient>
+<linearGradient id="desk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd27a"/><stop offset="1" stop-color="#f0a417"/></linearGradient>
+</defs>
+<ellipse cx="320" cy="468" rx="270" ry="22" fill="#0b1f3a" opacity=".18"/>
+<circle cx="470" cy="150" r="120" fill="#ffffff" opacity=".10"/>
+<circle cx="140" cy="110" r="70" fill="#ffffff" opacity=".08"/>
+<!-- monitor -->
+<rect x="150" y="70" width="330" height="215" rx="18" fill="#0b1f3a"/>
+<rect x="162" y="82" width="306" height="191" rx="10" fill="url(#scr)"/>
+<rect x="296" y="285" width="38" height="44" fill="#0b1f3a"/>
+<rect x="258" y="325" width="114" height="12" rx="6" fill="#0b1f3a"/>
+<!-- screen content -->
+<rect x="178" y="98" width="120" height="12" rx="6" fill="#0b1f3a"/>
+<rect x="178" y="118" width="80" height="8" rx="4" fill="#9fb3cf"/>
+<g>
+<rect x="184" y="210" width="20" height="46" rx="5" fill="#86bdf7"/>
+<rect x="212" y="186" width="20" height="70" rx="5" fill="#3f74e0"/>
+<rect x="240" y="196" width="20" height="60" rx="5" fill="#86bdf7"/>
+<rect x="268" y="160" width="20" height="96" rx="5" fill="#1e56d0"/>
+<rect x="296" y="142" width="20" height="114" rx="5" fill="#ffb020"/>
+</g>
+<path d="M340 232 C370 228 380 190 410 180 C430 172 440 140 452 128" fill="none" stroke="#12b5a5" stroke-width="6" stroke-linecap="round"/>
+<circle cx="452" cy="128" r="8" fill="#12b5a5"/>
+<rect x="340" y="246" width="112" height="10" rx="5" fill="#e0e8f7"/>
+<!-- desk -->
+<rect x="90" y="337" width="460" height="22" rx="11" fill="url(#desk)"/>
+<rect x="120" y="359" width="16" height="100" rx="6" fill="#c97f00"/>
+<rect x="504" y="359" width="16" height="100" rx="6" fill="#c97f00"/>
+<!-- plant -->
+<rect x="474" y="300" width="40" height="38" rx="8" fill="#ff6b4a"/>
+<path d="M494 300 C480 270 470 262 462 250 C480 252 492 266 494 286 C496 262 506 246 524 240 C516 260 504 276 494 300Z" fill="#12b5a5"/>
+<path d="M494 300 C494 276 488 258 480 238 C498 246 502 270 494 300Z" fill="#0f8a85"/>
+<!-- person -->
+<path d="M180 470 L196 396 L236 396 L246 470Z" fill="#0b1f3a"/>
+<rect x="166" y="282" width="86" height="120" rx="36" fill="#ff6b4a"/>
+<rect x="196" y="262" width="26" height="26" rx="10" fill="#b9784f"/>
+<circle cx="209" cy="236" r="32" fill="#1b1b2f"/>
+<path d="M177 234 C176 206 196 196 214 198 C236 200 244 218 240 236 C230 222 210 220 196 224 C188 226 182 230 177 234Z" fill="#1b1b2f"/>
+<path d="M236 318 C262 330 286 334 310 326" fill="none" stroke="#ff6b4a" stroke-width="24" stroke-linecap="round"/>
+<circle cx="312" cy="325" r="12" fill="#b9784f"/>
+<rect x="290" y="312" width="70" height="8" rx="4" fill="#0b1f3a"/>
+<path d="M300 312 L318 270 L376 270 L360 312Z" fill="#cfdcf2"/>
+<circle cx="338" cy="291" r="5" fill="#1e56d0"/>
+<!-- floating cards -->
+<g transform="translate(470 40) rotate(6)">
+<rect width="140" height="84" rx="18" fill="#ffffff"/>
+<circle cx="30" cy="30" r="14" fill="#dcf7f3"/>
+<path d="M22 26h16M22 33h10" stroke="#0f8a85" stroke-width="3" stroke-linecap="round"/>
+<rect x="54" y="22" width="66" height="8" rx="4" fill="#0b1f3a"/>
+<rect x="54" y="36" width="44" height="6" rx="3" fill="#9fb3cf"/>
+<rect x="18" y="56" width="104" height="10" rx="5" fill="#12b5a5" opacity=".35"/>
+<rect x="18" y="56" width="66" height="10" rx="5" fill="#12b5a5"/>
+</g>
+<g transform="translate(30 180) rotate(-7)">
+<rect width="118" height="96" rx="18" fill="#ffffff"/>
+<path d="M59 22 C46 22 38 31 38 42 C38 56 59 74 59 74 C59 74 80 56 80 42 C80 31 72 22 59 22Z" fill="#ffb020"/>
+<circle cx="59" cy="42" r="8" fill="#ffffff"/>
+<path d="M22 84 Q59 64 96 84" fill="none" stroke="#ffb020" stroke-width="3" stroke-linecap="round" opacity=".6"/>
+</g>
+<g fill="#ffd27a"><path d="M560 230 l6 14 14 6 -14 6 -6 14 -6 -14 -14 -6 14 -6z"/><path d="M110 60 l4 9 9 4 -9 4 -4 9 -4 -9 -9 -4 9 -4z"/></g>
+</svg>

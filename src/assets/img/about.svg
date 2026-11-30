@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 500">
+<ellipse cx="320" cy="470" rx="290" ry="18" fill="#0b1f3a" opacity=".22"/>
+<circle cx="510" cy="100" r="46" fill="#ffd27a"/>
+<!-- skyline -->
+<g fill="#ffffff" opacity=".18"><rect x="30" y="250" width="60" height="210" rx="6"/><rect x="96" y="200" width="50" height="260" rx="6"/><rect x="520" y="230" width="56" height="230" rx="6"/><rect x="580" y="280" width="44" height="180" rx="6"/></g>
+<!-- main building -->
+<rect x="170" y="120" width="300" height="340" rx="18" fill="#0b1f3a"/>
+<rect x="170" y="120" width="300" height="70" rx="18" fill="#16325a"/>
+<g transform="translate(289.46 122.15) scale(0.65)" fill="#ffffff"><path d="m 32 70 c -2.4844 -0.003906 -4.4961 -2.0156 -4.5 -4.5 v -28.109 c 0 -2.4844 2.0156 -4.5 4.5 -4.5 s 4.5 2.0156 4.5 4.5 v 28.059 c 0.011719 1.2031 -0.45312 2.3594 -1.3008 3.2148 c -0.84375 0.85547 -1.9961 1.3359 -3.1992 1.3359 z"/><path d="m 50.871 70 c -2.4844 -0.003906 -4.4961 -2.0156 -4.5 -4.5 v -40.219 c 0 -2.4883 2.0117 -4.5 4.5 -4.5 c 2.4844 0 4.5 2.0117 4.5 4.5 v 40.168 c 0.011718 1.2031 -0.45703 2.3594 -1.3008 3.2148 c -0.84766 0.85547 -2 1.3359 -3.1992 1.3359 z"/><path d="m 70.488 70 c -2.4805 -0.003906 -4.4922 -2.0156 -4.5 -4.5 v -28.109 c 0 -2.4844 2.0156 -4.5 4.5 -4.5 c 2.4883 0 4.5 2.0156 4.5 4.5 v 28.059 c 0.015625 1.2031 -0.45312 2.3594 -1.2969 3.2148 c -0.84766 0.85547 -2 1.3359 -3.2031 1.3359 z"/><path d="m 77.891 86 h -43.949 c -5.9414 -0.007812 -11.637 -2.3711 -15.836 -6.5742 c -4.1992 -4.1992 -6.5586 -9.8945 -6.5664 -15.836 v -44 c 0 -2.4844 2.0156 -4.5 4.5 -4.5 c 2.4844 0 4.5 2.0156 4.5 4.5 v 44 c 0.007813 7.3984 6 13.398 13.402 13.41 h 44 c 2.4844 0 4.5 2.0156 4.5 4.5 s -2.0156 4.5 -4.5 4.5 z"/></g>
+<g fill="#86bdf7" opacity=".9">
+<rect x="196" y="214" width="56" height="40" rx="6"/><rect x="292" y="214" width="56" height="40" rx="6" fill="#ffd27a"/><rect x="388" y="214" width="56" height="40" rx="6"/>
+<rect x="196" y="276" width="56" height="40" rx="6" fill="#ffd27a"/><rect x="292" y="276" width="56" height="40" rx="6"/><rect x="388" y="276" width="56" height="40" rx="6"/>
+<rect x="196" y="338" width="56" height="40" rx="6"/><rect x="388" y="338" width="56" height="40" rx="6" fill="#ffd27a"/></g>
+<rect x="290" y="360" width="60" height="100" rx="8" fill="#12b5a5"/><circle cx="338" cy="412" r="4" fill="#0b1f3a"/>
+<!-- trees -->
+<g><rect x="126" y="400" width="10" height="60" fill="#0b1f3a"/><circle cx="131" cy="390" r="30" fill="#12b5a5"/><circle cx="118" cy="402" r="18" fill="#0f8a85"/>
+<rect x="506" y="404" width="10" height="56" fill="#0b1f3a"/><circle cx="511" cy="394" r="28" fill="#12b5a5"/><circle cx="524" cy="406" r="16" fill="#0f8a85"/></g>
+<!-- people from behind -->
+<g><circle cx="230" cy="420" r="12" fill="#1b1b2f"/><rect x="218" y="434" width="24" height="34" rx="12" fill="#ff6b4a"/>
+<circle cx="420" cy="418" r="12" fill="#2a1a12"/><rect x="408" y="432" width="24" height="36" rx="12" fill="#ffb020"/></g>
+<!-- location pin -->
+<g transform="translate(480 160)"><path d="M30 0 C13 0 0 13 0 30 C0 52 30 80 30 80 C30 80 60 52 60 30 C60 13 47 0 30 0Z" fill="#ff6b4a"/><circle cx="30" cy="30" r="11" fill="#ffffff"/></g>
+</svg>

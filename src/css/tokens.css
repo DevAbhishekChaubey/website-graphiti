@@ -1,0 +1,51 @@
+/* ==========================================================================
+   Design tokens — change brand colours, type and spacing here.
+   ========================================================================== */
+:root {
+  /* Brand colours */
+  --navy: #0b1f3a;
+  --navy-700: #11294b;
+  --navy-900: #071528;
+  --blue: #1e56d0;
+  --blue-400: #4f9cf0;
+  --blue-300: #86bdf7;
+  --gold: #ffb020;
+  --gold-200: #ffd27a;
+  --gold-text: #8a5d00;
+  --teal: #12b5a5;
+  --teal-700: #0f8a85;
+  --cyan: #5fd4e0;
+  --coral: #ff7a59;
+  --red-orange: #ff6b4a;
+
+  /* Soft tints for cards and section grounds */
+  --tint-blue: #e6efff;
+  --tint-teal: #dcf7f3;
+  --tint-teal-50: #eefaf8;
+  --tint-gold: #fff1d6;
+  --tint-grey: #f4f7ff;
+
+  /* Text and lines */
+  --ink: #0b1f3a;
+  --muted: #4a5a72;
+  --on-dark: #cfdef2;
+  --line: #e6edf6;
+  --line-strong: #c9d6e8;
+
+  /* Type */
+  --font-display: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-body: "DM Sans", system-ui, sans-serif;
+  --fs-hero: clamp(42px, 5.2vw, 70px);
+  --fs-h2: clamp(30px, 3.4vw, 44px);
+  --fs-lead: 18px;
+
+  /* Shape and space */
+  --radius-sm: 14px;
+  --radius: 22px;
+  --radius-lg: 28px;
+  --radius-xl: 32px;
+  --shadow: 0 24px 60px rgba(11, 31, 58, 0.10);
+  --container: 1200px;
+  --gutter: max(5vw, 20px);
+  --section-y: 88px;
+}

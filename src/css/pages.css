@@ -1,0 +1,96 @@
+/* ==========================================================================
+   Page widgets — pieces used on one page only.
+   ========================================================================== */
+
+/* ---------- Home: question-to-answer flow ---------- */
+.flow { display: flex; flex-direction: column; gap: 10px; }
+.flow__label { font-size: 13px; font-weight: 600; color: var(--muted); }
+.flow__arrow { display: flex; justify-content: center; }
+.flow__step { border-radius: 16px; padding: 12px 16px; font-weight: 700; font-size: 15px; display: flex; gap: 10px; align-items: center; }
+.flow__step--gold { background: var(--tint-gold); }
+.flow__step--gold::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--gold); }
+.flow__tools { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.flow__tool { text-decoration: none; border-radius: 18px; padding: 16px; display: flex; flex-direction: column; gap: 2px; color: var(--ink); }
+.flow__tool strong { font-size: 16px; }
+.flow__tool span { font-size: 13px; }
+.flow__tool--blue { background: var(--blue); color: #fff; }
+.flow__tool--teal { background: var(--tint-teal); }
+.flow__tool--gold { background: var(--tint-gold); }
+.flow__tool--sky { background: var(--tint-blue); }
+.flow__answer { background: var(--navy); color: #fff; border-radius: 16px; padding: 14px 16px; display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center; font-size: 14px; }
+.flow__answer strong { font-size: 15px; margin-right: 4px; }
+.flow__answer span::before { content: "✓ "; color: var(--gold); font-weight: 700; }
+
+/* ---------- Home: Work / About teaser cards ---------- */
+.teaser img { width: 120px; flex: none; }
+.teaser__title { font-family: var(--font-display); font-weight: 800; font-size: 24px; }
+.teaser__more { font-weight: 700; }
+
+/* ---------- Mimir ---------- */
+.lever { display: flex; gap: 14px; align-items: center; background: var(--tint-grey); border-radius: 14px; padding: 12px 16px; }
+.lever__dot { width: 10px; height: 10px; border-radius: 50%; flex: none; }
+.lever__name { font-weight: 700; width: 120px; flex: none; }
+.lever__desc { font-size: 14px; color: var(--muted); }
+.confidence { display: flex; flex-wrap: wrap; gap: 8px; }
+.confidence span { font-weight: 700; padding: 7px 14px; border-radius: 999px; font-size: 14px; }
+.output { display: flex; gap: 14px; align-items: flex-start; }
+.output__num { flex: none; width: 44px; height: 44px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-weight: 800; }
+.output h3 { font-size: 19px; }
+.steps { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); }
+.steps p { font-size: 16px; line-height: 1.55; color: #dbe8f8; }
+
+/* ---------- Qualisense: evidence matrix ---------- */
+.matrix { display: grid; grid-template-columns: 120px repeat(8, minmax(0, 1fr)); gap: 6px; align-items: center; font-size: 13px; }
+.matrix__head { font-size: 12px; color: var(--muted); text-align: center; }
+.matrix__cell { height: 24px; border-radius: 7px; }
+.matrix__cell--0 { background: #eef3f8; }
+.matrix__cell--1 { background: #bfe3df; }
+.matrix__cell--2 { background: #5fc7bf; }
+.matrix__cell--3 { background: var(--teal-700); }
+.matrix__cell--focus { outline: 3px solid var(--gold); outline-offset: 1px; }
+.verbatim { background: var(--tint-teal-50); border-radius: 16px; padding: 14px 16px; display: flex; flex-direction: column; gap: 4px; }
+.verbatim small { font-size: 12px; font-weight: 700; color: var(--teal-700); }
+.verbatim q { font-size: 15px; font-style: italic; }
+.stages { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 140px), 1fr)); }
+.stage { border-radius: 22px; padding: 18px; display: flex; flex-direction: column; gap: 6px; min-height: 130px; background: var(--tint-teal-50); }
+.stage:nth-child(even) { background: var(--tint-teal); }
+.stage small { font-size: 13px; font-weight: 700; color: var(--teal-700); }
+.stage h3 { font-size: 17px; line-height: 1.2; }
+.stage--final { background: var(--navy) !important; }
+.stage--final small { color: var(--cyan); }
+.stage--final h3 { color: #fff; }
+.kiki { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 40px; align-items: center; }
+.kiki img { max-width: 360px; margin: 0 auto; }
+@media (max-width: 760px) { .kiki { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---------- Gnetra: funnel and zones ---------- */
+.funnel { display: flex; flex-direction: column; gap: 6px; }
+.funnel__row { display: flex; justify-content: space-between; font-size: 14px; }
+.funnel__row strong { font-weight: 700; }
+.funnel__track { height: 14px; background: var(--tint-grey); border-radius: 7px; }
+.funnel__bar { height: 14px; border-radius: 7px; }
+.zones { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.zone { display: flex; flex-direction: column; gap: 2px; padding: 12px; border-radius: 14px; min-height: 62px; }
+.zone strong { font-size: 13px; }
+.zone span { font-size: 12px; }
+.zone--0 { background: var(--tint-grey); }
+.zone--1 { background: var(--tint-blue); }
+.zone--2 { background: var(--blue-300); }
+.zone--3 { background: var(--gold); }
+
+/* ---------- Research: approach steps ---------- */
+.approach { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.approach__arrow { color: #9fb3cf; }
+
+/* ---------- Work: case studies ---------- */
+.case { border-radius: var(--radius-lg); padding: 28px 32px; display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); align-items: start; }
+.case h2 { font-size: 24px; line-height: 1.2; }
+.case__label { font-size: 13px; font-weight: 700; }
+.case__col { display: flex; flex-direction: column; gap: 6px; }
+.case__col p { font-size: 16px; line-height: 1.55; }
+.case--blue { background: var(--tint-blue); } .case--blue .case__label, .case--blue .pill { color: var(--blue); }
+.case--teal { background: var(--tint-teal); } .case--teal .case__label, .case--teal .pill { color: var(--teal-700); }
+.case--gold { background: var(--tint-gold); } .case--gold .case__label, .case--gold .pill { color: var(--gold-text); }
+.case--grey { background: var(--tint-grey); } .case--grey .case__label, .case--grey .pill { color: var(--blue); }
+.case .pill { background: #fff; }
+.panel.split { display: grid; }

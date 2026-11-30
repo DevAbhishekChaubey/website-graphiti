@@ -1,0 +1,30 @@
+<section class="section section--flush-top" id="contact">
+  <div class="container">
+    <div class="contact">
+      <div class="contact__intro">
+        <h2 class="h2">Let’s talk</h2>
+        <p>Bring us the business question. We’ll tell you honestly whether your data can answer it.</p>
+        <!-- TODO: replace with the public email and phone number -->
+        <div class="contact__details">
+          <span>[PUBLIC EMAIL]</span>
+          <span>[PUBLIC PHONE]</span>
+          <span>Gurgaon, Delhi NCR</span>
+        </div>
+      </div>
+      <!-- TODO: set data-endpoint to your form service URL (see js/main.js) -->
+      <form class="form" data-contact-form data-endpoint="">
+        <label>Name<input name="name" type="text" autocomplete="name" required></label>
+        <label>Work email<input name="email" type="email" autocomplete="email" required></label>
+        <label class="form__full">Interested in
+          <select name="interest">
+            <option>Mimir</option><option>Qualisense</option><option>Gnetra</option>
+            <option>Market research</option><option>Technology and AI services</option>
+          </select>
+        </label>
+        <label class="form__full">Your question<textarea name="message" rows="3"></textarea></label>
+        <button class="btn btn--gold form__full" type="submit">Send message</button>
+        <p class="form__status" role="status"></p>
+      </form>
+    </div>
+  </div>
+</section>

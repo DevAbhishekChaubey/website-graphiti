@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 420">
+<circle cx="210" cy="210" r="190" fill="#11294b"/>
+<circle cx="210" cy="210" r="150" fill="none" stroke="#5fd4e0" stroke-width="2" opacity=".35"/>
+<circle cx="210" cy="210" r="175" fill="none" stroke="#5fd4e0" stroke-width="2" opacity=".18"/>
+<ellipse cx="210" cy="376" rx="90" ry="10" fill="#000" opacity=".3"/>
+<rect x="140" y="70" width="140" height="290" rx="28" fill="#0b1f3a" stroke="#5fd4e0" stroke-width="4"/>
+<rect x="152" y="94" width="116" height="244" rx="16" fill="#ffffff"/>
+<rect x="190" y="80" width="40" height="6" rx="3" fill="#2a4a78"/>
+<circle cx="210" cy="150" r="30" fill="#dcf7f3"/>
+<g fill="#0f8a85"><rect x="190" y="140" width="6" height="20" rx="3"/><rect x="200" y="132" width="6" height="36" rx="3"/><rect x="210" y="126" width="6" height="48" rx="3" fill="#ffb020"/><rect x="220" y="136" width="6" height="28" rx="3"/></g>
+<rect x="172" y="196" width="76" height="9" rx="4.5" fill="#0b1f3a"/>
+<rect x="182" y="212" width="56" height="7" rx="3.5" fill="#9fb3cf"/>
+<g font-family="DM Sans, sans-serif" font-size="13" font-weight="700" text-anchor="middle">
+<rect x="166" y="236" width="40" height="26" rx="13" fill="#0f8a85"/><text x="186" y="254" fill="#ffffff">HI</text>
+<rect x="214" y="236" width="40" height="26" rx="13" fill="#eef3f8"/><text x="234" y="254" fill="#0b1f3a">EN</text>
+<rect x="166" y="268" width="40" height="26" rx="13" fill="#eef3f8"/><text x="186" y="286" fill="#0b1f3a">BN</text>
+<rect x="214" y="268" width="40" height="26" rx="13" fill="#eef3f8"/><text x="234" y="286" fill="#0b1f3a">TA</text>
+</g>
+<circle cx="210" cy="316" r="14" fill="#ff6b4a"/><rect x="206" y="308" width="8" height="12" rx="4" fill="#ffffff"/>
+<g transform="translate(36 96)"><rect width="96" height="50" rx="16" fill="#ffb020"/><path d="M78 50 L92 66 L66 50Z" fill="#ffb020"/><rect x="14" y="14" width="56" height="7" rx="3.5" fill="#0b1f3a"/><rect x="14" y="28" width="38" height="7" rx="3.5" fill="#0b1f3a" opacity=".5"/></g>
+<g stroke="#5fd4e0" stroke-width="5" fill="none" stroke-linecap="round"><path d="M302 170 Q318 210 302 250"/><path d="M322 150 Q348 210 322 270"/></g>
+</svg>

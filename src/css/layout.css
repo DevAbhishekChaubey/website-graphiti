@@ -1,0 +1,21 @@
+/* ==========================================================================
+   Layout — containers, sections and grids.
+   ========================================================================== */
+.container { max-width: var(--container); margin: 0 auto; padding-inline: var(--gutter); }
+.section { padding-block: var(--section-y); }
+.section--tight { padding-block: 64px; }
+.section--flush-top { padding-top: 0; }
+.section--tint { background: var(--tint-grey); }
+.stack { display: flex; flex-direction: column; gap: 32px; }
+.stack--sm { gap: 14px; }
+.section-head { display: flex; flex-direction: column; gap: 12px; max-width: 680px; }
+
+/* Two equal columns, stacking on phones */
+.split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; align-items: center; }
+@media (max-width: 760px) { .split { grid-template-columns: minmax(0, 1fr); gap: 32px; } }
+
+/* Responsive card grids */
+.grid { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); }
+.grid--sm { grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); }
+.grid--md { grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); }
+.grid--wide { grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); }
