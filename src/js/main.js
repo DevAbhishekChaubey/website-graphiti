@@ -1,5 +1,7 @@
 /* Graphiti website — small, dependency-free behaviours. */
 (function () {
+  if (window.__graphitiMainInit) return;
+  window.__graphitiMainInit = true;
   // Mobile navigation toggle
   var toggle = document.querySelector('.nav-toggle');
   var nav = document.getElementById('site-nav');
