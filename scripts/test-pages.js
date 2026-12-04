@@ -96,6 +96,9 @@ describe('site build & GitHub Pages verification', () => {
   it('generates dist/.nojekyll and expands all directives and metadata', () => {
     assert.ok(fs.existsSync(DIST), 'dist/ must exist');
     assert.ok(fs.existsSync(path.join(DIST, '.nojekyll')), 'Missing dist/.nojekyll');
+    if (fs.existsSync(path.join(ROOT, 'CNAME'))) {
+      assert.ok(fs.existsSync(path.join(DIST, 'CNAME')), 'Missing dist/CNAME');
+    }
     assert.ok(srcPages.length > 0, 'Expected at least one page in src/pages/');
 
     for (const page of srcPages) {

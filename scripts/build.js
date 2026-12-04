@@ -72,6 +72,8 @@ function build({ srcDir = DEFAULT_SRC, distDir = DEFAULT_DIST } = {}) {
     fs.writeFileSync(path.join(distDir, name), renderPage(path.join(pagesDir, name), srcDir));
   }
   for (const dir of ['css', 'js', 'assets']) copyDir(path.join(srcDir, dir), path.join(distDir, dir));
+  const cname = path.join(path.dirname(srcDir), 'CNAME');
+  if (fs.existsSync(cname)) fs.copyFileSync(cname, path.join(distDir, 'CNAME'));
   fs.writeFileSync(path.join(distDir, '.nojekyll'), '');
   return pages;
 }

@@ -125,11 +125,13 @@ describe('scripts/build.js', () => {
       fs.writeFileSync(path.join(srcDir, 'css', 'main.css'), 'body{}');
       fs.writeFileSync(path.join(srcDir, 'js', 'main.js'), 'console.log(1);');
       fs.writeFileSync(path.join(srcDir, 'assets', 'img', 'icon.svg'), '<svg/>');
+      fs.writeFileSync(path.join(tmp, 'CNAME'), 'dev.graphitirt.com\n');
 
       const builtPages = buildModule.build({ srcDir, distDir });
       assert.deepEqual(builtPages, ['index.html']);
       assert.equal(fs.existsSync(path.join(distDir, 'stale.html')), false);
       assert.equal(fs.existsSync(path.join(distDir, '.nojekyll')), true);
+      assert.equal(fs.readFileSync(path.join(distDir, 'CNAME'), 'utf8'), 'dev.graphitirt.com\n');
       assert.equal(fs.readFileSync(path.join(distDir, 'index.html'), 'utf8'), '<title>Home</title>');
       assert.equal(fs.readFileSync(path.join(distDir, 'css', 'main.css'), 'utf8'), 'body{}');
       assert.equal(fs.readFileSync(path.join(distDir, 'js', 'main.js'), 'utf8'), 'console.log(1);');
