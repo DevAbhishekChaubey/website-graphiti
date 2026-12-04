@@ -4,7 +4,7 @@
  *
  * Verifies:
  *   1. Fresh build from src/ into dist/ (.nojekyll, all pages, no unexpanded directives)
- *   2. Active .github/workflows/deploy.yml permissions & steps (skipped when disabled)
+ *   2. Required .github/workflows/deploy.yml permissions, build, test & deploy steps
  *   3. HTML accessibility/consistency (unique IDs, img alt, rel=noopener, aria-current)
  *   4. All internal HTML & CSS links/assets/@imports are relative, case-sensitive, and valid
  *   5. Live HTTP simulation mounted at /website-graphiti/ serves every page & asset (200 + MIME)
@@ -75,12 +75,9 @@ describe('site build & GitHub Pages verification', () => {
     }
   });
 
-  it('validates GitHub Actions deploy workflow when active', (t) => {
+  it('validates required GitHub Actions deploy workflow', () => {
     const workflowPath = path.join(ROOT, '.github', 'workflows', 'deploy.yml');
-    if (!fs.existsSync(workflowPath)) {
-      t.skip('Deployment workflow not active at .github/workflows/deploy.yml');
-      return;
-    }
+    assert.ok(fs.existsSync(workflowPath), 'Missing .github/workflows/deploy.yml');
     const workflow = fs.readFileSync(workflowPath, 'utf8');
     assert.ok(
       workflow.includes('pages: write') && workflow.includes('id-token: write'),
@@ -93,6 +90,7 @@ describe('site build & GitHub Pages verification', () => {
     );
     assert.ok(workflow.includes('actions/deploy-pages@'), 'Workflow missing actions/deploy-pages');
     assert.ok(workflow.includes('npm run build'), 'Workflow missing npm run build step');
+    assert.ok(workflow.includes('npm test'), 'Workflow missing npm test step');
   });
 
   it('generates dist/.nojekyll and expands all directives and metadata', () => {
