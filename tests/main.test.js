@@ -134,6 +134,29 @@ describe('src/js/main.js', () => {
     assert.equal(status.textContent, 'Something went wrong. Please email us instead.');
   });
 
+  it('redirects to the thank you page only after a successful submission', () => {
+    const status = createElement();
+    const form = createElement();
+    form.querySelector = (sel) => (sel === '.form__status' ? status : null);
+    const redirects = [];
+    const windowObj = { location: { assign: (url) => redirects.push(url) } };
+
+    runMainJs({ elements: { '[data-contact-form]': form }, windowObj });
+    const [, config] = windowObj.formspree.q[0];
+
+    config.onSubmit();
+    assert.deepEqual(redirects, []);
+
+    config.onError({}, { getAllFieldErrors: () => [{ field: 'email' }] });
+    assert.deepEqual(redirects, []);
+
+    config.onFailure();
+    assert.deepEqual(redirects, []);
+
+    config.onSuccess();
+    assert.deepEqual(redirects, ['thank-you.html']);
+  });
+
   it('runs cleanly when optional DOM elements are absent', () => {
     assert.doesNotThrow(() => runMainJs({ elements: {} }));
   });

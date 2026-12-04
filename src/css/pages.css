@@ -82,6 +82,17 @@
 .approach { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
 .approach__arrow { color: #9fb3cf; }
 
+/* ---------- Thank you page ---------- */
+.thankyou { padding-block: clamp(48px, 7vw, 88px); }
+.thanks { background: var(--navy); color: #fff; border-radius: var(--radius-xl); padding: clamp(40px, 7vw, 80px) clamp(24px, 6vw, 64px); display: flex; flex-direction: column; align-items: center; text-align: center; gap: 24px; }
+.thanks__badge { display: inline-flex; align-items: center; gap: 8px; border-radius: 999px; background: #dcfce7; color: #052e16; font-size: 13px; font-weight: 600; letter-spacing: 0.1px; padding: 6px 16px; }
+.thanks__badge svg { width: 18px; height: 18px; }
+.thanks h1 { color: #fff; font-size: clamp(32px, 5vw, 56px); line-height: 1.1; letter-spacing: -0.02em; max-width: 720px; }
+.thanks__lead { font-size: 18px; line-height: 1.6; color: #d6e3ff; max-width: 460px; }
+.thanks__contact { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 12px; font-size: 15px; }
+.thanks__contact span[aria-hidden] { color: #d6e3ff; }
+.thanks__actions { justify-content: center; padding-top: 4px; }
+
 /* ---------- Work: case studies ---------- */
 .case { border-radius: var(--radius-lg); padding: 28px 32px; display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); align-items: start; }
 .case h2 { font-size: 24px; line-height: 1.2; }
