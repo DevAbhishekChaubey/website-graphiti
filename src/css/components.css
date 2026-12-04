@@ -159,7 +159,6 @@
 .form .form__status.form__status--success { color: var(--teal-700); }
 .form .form__status.form__status--error { color: var(--red-orange); }
 .form [data-fs-field][aria-invalid="true"] { border-color: var(--red-orange); }
-.form .visually-hidden { width: 1px; padding: 0; border: 0; }
 
 /* ---------- Footer ---------- */
 .site-footer { padding: 40px 0; border-top: 1px solid var(--line); }
