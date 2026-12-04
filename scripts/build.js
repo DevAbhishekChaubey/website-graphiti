@@ -17,11 +17,11 @@ const fs = require('fs');
 const path = require('path');
 
 const ROOT = path.resolve(__dirname, '..');
-const SRC = path.join(ROOT, 'src');
-const DIST = path.join(ROOT, 'dist');
+const DEFAULT_SRC = path.join(ROOT, 'src');
+const DEFAULT_DIST = path.join(ROOT, 'dist');
 
-function readPartial(name) {
-  const file = path.join(SRC, 'partials', `${name}.html`);
+function readPartial(name, srcDir = DEFAULT_SRC) {
+  const file = path.join(srcDir, 'partials', `${name}.html`);
   if (!fs.existsSync(file)) throw new Error(`Missing partial: ${name} (expected ${file})`);
   return fs.readFileSync(file, 'utf8');
 }
@@ -38,15 +38,16 @@ function escapeHtml(s) {
   return s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 }
 
-function renderPage(file) {
+function renderPage(file, srcDir = DEFAULT_SRC) {
   const raw = fs.readFileSync(file, 'utf8');
   const { settings, body } = parseSettings(raw, file);
-  let html = body.replace(/<!--\s*@include\s+([\w-]+)\s*-->/g, (_, name) => readPartial(name));
+  let html = body.replace(/<!--\s*@include\s+([\w-]+)\s*-->/g, (_, name) => readPartial(name, srcDir));
   html = html
-    .replace(/\{\{title\}\}/g, escapeHtml(settings.title || 'Graphiti Research Technologies'))
-    .replace(/\{\{description\}\}/g, escapeHtml(settings.description || ''));
+    .replace(/\{\{title\}\}/g, () => escapeHtml(settings.title || 'Graphiti Research Technologies'))
+    .replace(/\{\{description\}\}/g, () => escapeHtml(settings.description || ''));
   if (settings.nav) {
-    html = html.replace(new RegExp(`data-nav="${settings.nav}"`, 'g'), `data-nav="${settings.nav}" aria-current="page"`);
+    const marker = `data-nav="${settings.nav}"`;
+    html = html.replaceAll(marker, () => `${marker} aria-current="page"`);
   }
   return html.trimStart();
 }
@@ -61,15 +62,23 @@ function copyDir(from, to) {
   }
 }
 
-fs.rmSync(DIST, { recursive: true, force: true });
-fs.mkdirSync(DIST, { recursive: true });
+function build({ srcDir = DEFAULT_SRC, distDir = DEFAULT_DIST } = {}) {
+  fs.rmSync(distDir, { recursive: true, force: true });
+  fs.mkdirSync(distDir, { recursive: true });
 
-const pagesDir = path.join(SRC, 'pages');
-const pages = fs.readdirSync(pagesDir).filter((f) => f.endsWith('.html'));
-for (const name of pages) {
-  fs.writeFileSync(path.join(DIST, name), renderPage(path.join(pagesDir, name)));
+  const pagesDir = path.join(srcDir, 'pages');
+  const pages = fs.readdirSync(pagesDir).filter((f) => f.endsWith('.html'));
+  for (const name of pages) {
+    fs.writeFileSync(path.join(distDir, name), renderPage(path.join(pagesDir, name), srcDir));
+  }
+  for (const dir of ['css', 'js', 'assets']) copyDir(path.join(srcDir, dir), path.join(distDir, dir));
+  fs.writeFileSync(path.join(distDir, '.nojekyll'), '');
+  return pages;
 }
-for (const dir of ['css', 'js', 'assets']) copyDir(path.join(SRC, dir), path.join(DIST, dir));
-fs.writeFileSync(path.join(DIST, '.nojekyll'), '');
 
-console.log(`Built ${pages.length} pages into dist/: ${pages.join(', ')}`);
+if (require.main === module) {
+  const pages = build();
+  console.log(`Built ${pages.length} pages into dist/: ${pages.join(', ')}`);
+}
+
+module.exports = { readPartial, parseSettings, escapeHtml, renderPage, copyDir, build };
