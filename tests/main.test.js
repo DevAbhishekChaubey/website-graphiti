@@ -16,6 +16,12 @@ function createElement(attrs = {}) {
     textContent: '',
     resetCalled: 0,
     classList: {
+      add(...items) {
+        for (const cls of items) classes.add(cls);
+      },
+      remove(...items) {
+        for (const cls of items) classes.delete(cls);
+      },
       toggle(cls) {
         if (classes.has(cls)) {
           classes.delete(cls);
@@ -47,7 +53,7 @@ function createElement(attrs = {}) {
   };
 }
 
-function runMainJs({ elements = {}, fetchImpl } = {}) {
+function runMainJs({ elements = {}, windowObj = {} } = {}) {
   const selectors = { ...elements };
   const document = {
     querySelector(sel) {
@@ -58,25 +64,14 @@ function runMainJs({ elements = {}, fetchImpl } = {}) {
     },
   };
 
-  class FakeFormData {
-    constructor(form) {
-      this.form = form;
-    }
-  }
-
   const sandbox = {
     document,
+    window: windowObj,
     Date,
-    FormData: FakeFormData,
-    fetch: fetchImpl || (() => { throw new Error('Unexpected fetch call'); }),
   };
 
   vm.runInNewContext(MAIN_JS, sandbox, { filename: 'src/js/main.js' });
-  return { FakeFormData };
-}
-
-function flushPromises() {
-  return new Promise((resolve) => setImmediate(resolve));
+  return { windowObj };
 }
 
 describe('src/js/main.js', () => {
@@ -103,84 +98,39 @@ describe('src/js/main.js', () => {
     assert.equal(yearEl.textContent, new Date().getFullYear());
   });
 
-  it('shows not-connected message and skips fetch when data-endpoint is empty', () => {
+  it('queues Formspree initForm and handles onSubmit, onSuccess, onError, and onFailure', () => {
     const status = createElement();
-    const form = createElement({ 'data-endpoint': '' });
+    const form = createElement();
     form.querySelector = (sel) => (sel === '.form__status' ? status : null);
 
-    let fetchCalls = 0;
-    runMainJs({
-      elements: { '[data-contact-form]': form },
-      fetchImpl: () => { fetchCalls += 1; },
-    });
+    const { windowObj } = runMainJs({ elements: { '[data-contact-form]': form } });
 
-    let prevented = false;
-    form.dispatch('submit', { preventDefault() { prevented = true; } });
+    assert.equal(typeof windowObj.formspree, 'function');
+    assert.equal(windowObj.formspree.q.length, 1);
+    const [cmd, config] = windowObj.formspree.q[0];
+    assert.equal(cmd, 'initForm');
+    assert.equal(config.formElement, form);
+    assert.equal(config.formId, 'xqpqrlob');
 
-    assert.equal(prevented, true);
-    assert.equal(fetchCalls, 0);
-    assert.equal(status.textContent, 'The form is not connected yet. Please email us instead.');
-  });
-
-  it('POSTs FormData, resets form, and shows success message when endpoint responds OK', async () => {
-    const status = createElement();
-    const form = createElement({ 'data-endpoint': 'https://example.test/contact' });
-    form.querySelector = (sel) => (sel === '.form__status' ? status : null);
-
-    const calls = [];
-    const { FakeFormData } = runMainJs({
-      elements: { '[data-contact-form]': form },
-      fetchImpl: (url, opts) => {
-        calls.push({ url, opts });
-        return Promise.resolve({ ok: true });
-      },
-    });
-
-    form.dispatch('submit', { preventDefault() {} });
+    config.onSubmit();
     assert.equal(status.textContent, 'Sending…');
 
-    await flushPromises();
-    assert.equal(calls.length, 1);
-    assert.equal(calls[0].url, 'https://example.test/contact');
-    assert.equal(calls[0].opts.method, 'POST');
-    assert.deepEqual({ ...calls[0].opts.headers }, { Accept: 'application/json' });
-    assert.ok(calls[0].opts.body instanceof FakeFormData);
-    assert.equal(calls[0].opts.body.form, form);
+    config.onSuccess();
     assert.equal(form.resetCalled, 1);
+    assert.equal(status.classList.contains('form__status--success'), true);
+    assert.equal(status.classList.contains('form__status--error'), false);
     assert.equal(status.textContent, 'Thank you. We will be in touch soon.');
-  });
 
-  it('shows error message without resetting form when endpoint responds non-OK', async () => {
-    const status = createElement();
-    const form = createElement({ 'data-endpoint': 'https://example.test/contact' });
-    form.querySelector = (sel) => (sel === '.form__status' ? status : null);
+    config.onError({}, { getAllFieldErrors: () => [{ field: 'email' }] });
+    assert.equal(status.classList.contains('form__status--error'), true);
+    assert.equal(status.classList.contains('form__status--success'), false);
+    assert.equal(status.textContent, 'Please check the highlighted fields and try again.');
 
-    runMainJs({
-      elements: { '[data-contact-form]': form },
-      fetchImpl: () => Promise.resolve({ ok: false, status: 500 }),
-    });
-
-    form.dispatch('submit', { preventDefault() {} });
-    await flushPromises();
-
-    assert.equal(form.resetCalled, 0);
+    config.onError({}, { getAllFieldErrors: () => [] });
     assert.equal(status.textContent, 'Something went wrong. Please email us instead.');
-  });
 
-  it('shows error message without resetting form on network rejection', async () => {
-    const status = createElement();
-    const form = createElement({ 'data-endpoint': 'https://example.test/contact' });
-    form.querySelector = (sel) => (sel === '.form__status' ? status : null);
-
-    runMainJs({
-      elements: { '[data-contact-form]': form },
-      fetchImpl: () => Promise.reject(new Error('Network down')),
-    });
-
-    form.dispatch('submit', { preventDefault() {} });
-    await flushPromises();
-
-    assert.equal(form.resetCalled, 0);
+    config.onFailure();
+    assert.equal(status.classList.contains('form__status--error'), true);
     assert.equal(status.textContent, 'Something went wrong. Please email us instead.');
   });
 
