@@ -36,6 +36,10 @@
         status.classList.remove('form__status--error');
         status.classList.add('form__status--success');
         status.textContent = 'Thank you. We will be in touch soon.';
+        // Relative path keeps the redirect working on the custom domain and the GitHub Pages subpath.
+        if (window.location && typeof window.location.assign === 'function') {
+          window.location.assign('thank-you.html');
+        }
       },
       onError: function (context, error) {
         status.classList.remove('form__status--success');
