@@ -1,0 +1,10 @@
+/* Reset, page shell and global elements. */
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--ink); font-family: var(--font-body); line-height: 1.55; }
+a { color: var(--ink); }
+a:hover { color: var(--accent-mid); }
+a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+img { max-width: 100%; }
+svg text { font-family: var(--font-body); }
+.page { width: 100%; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
