@@ -1,0 +1,11 @@
+/* Colours and motion for the inline SVG illustrations. */
+.m0{fill:var(--page-2)}
+.m1{fill:var(--tan)}
+.m2{fill:var(--tan-deep)}
+.m3{fill:var(--accent)}
+@keyframes dotA{0%{transform:translate(0,0);opacity:0}3%{opacity:1}24%{transform:translate(0,-104px)}43%{transform:translate(80px,-104px)}51%{transform:translate(80px,-142px)}70%{transform:translate(162px,-142px)}79%{transform:translate(162px,-104px)}89%{transform:translate(206px,-104px)}97%{transform:translate(206px,-58px);opacity:1}100%{transform:translate(206px,-58px);opacity:0}}
+@keyframes dotB{0%{transform:translate(0,0);opacity:0}3%{opacity:1}14%{transform:translate(0,-70px)}34%{transform:translate(100px,-70px)}56%{transform:translate(100px,-174px)}82%{transform:translate(230px,-174px)}94%{transform:translate(230px,-114px)}97%{transform:translate(260px,-114px);opacity:1}100%{transform:translate(260px,-114px);opacity:0}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+@keyframes growY{from{transform:scaleY(.35)}to{transform:scaleY(1)}}
+@keyframes growX{from{transform:scaleX(.35)}to{transform:scaleX(1)}}
+@media (prefers-reduced-motion:no-preference){.dotA{animation:dotA 9s linear infinite}.dotB{animation:dotB 11s linear infinite}.pl{animation:pulse 3.2s ease-in-out infinite}.gb{transform-box:fill-box;transform-origin:50% 100%;animation:growY 3.6s ease-in-out infinite alternate}.gx{transform-box:fill-box;transform-origin:0 50%;animation:growX 3.6s ease-in-out infinite alternate}.wv{transform-box:fill-box;transform-origin:50% 50%;animation:growY 1.1s ease-in-out infinite alternate}}

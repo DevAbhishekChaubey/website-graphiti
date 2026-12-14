@@ -3,10 +3,24 @@
   "version": "1.0.0",
   "private": true,
   "description": "Static website for Graphiti Research Technologies",
-  "type": "module",
   "scripts": {
-    "build": "node build.mjs",
-    "serve": "node build.mjs && python3 -m http.server 8080 --directory dist"
+    "dev": "NODE_OPTIONS='--no-experimental-webstorage' next dev",
+    "build": "next build",
+    "start": "next start",
+    "build:legacy": "node build.mjs"
   },
-  "engines": { "node": ">=18" }
+  "dependencies": {
+    "next": "15.3.2",
+    "react": "19.1.0",
+    "react-dom": "19.1.0"
+  },
+  "devDependencies": {
+    "@types/node": "22.15.21",
+    "@types/react": "19.1.5",
+    "@types/react-dom": "19.1.5",
+    "typescript": "5.8.3"
+  },
+  "engines": {
+    "node": ">=18"
+  }
 }

@@ -2,7 +2,11 @@
   <a class="site-header__logo" href="index.html" aria-label="Graphiti Research Technologies, home">
     <img src="assets/img/graphiti-logo.png" alt="Graphiti Research Technologies" height="32">
   </a>
-  <nav class="site-nav" aria-label="Main">
+  <button class="site-nav__toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+    <span class="site-nav__toggle-icon" aria-hidden="true"><span></span><span></span><span></span></span>
+    <span class="site-nav__toggle-text">Menu</span>
+  </button>
+  <nav class="site-nav" id="site-nav" aria-label="Main">
     <a href="qual-at-scale.html" data-nav="qual">Qual at scale</a>
     <a href="mmm.html" data-nav="mmm">MMM</a>
     <a href="multimodal-research.html" data-nav="multimodal">Multimodal research</a>
