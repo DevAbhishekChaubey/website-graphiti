@@ -13,7 +13,7 @@
 .nav__link[aria-current="page"] { font-weight: 700; }
 .nav-toggle { display: none; background: none; border: 1px solid var(--line-strong); border-radius: 12px; width: 44px; height: 44px; cursor: pointer; }
 .nav-toggle span { display: block; width: 18px; height: 2px; background: var(--ink); margin: 4px auto; }
-@media (max-width: 900px) {
+@media (max-width: 960px) {
   .nav-toggle { display: block; }
   .nav { display: none; position: absolute; left: 0; right: 0; top: 100%; background: #fff; border-bottom: 1px solid var(--line); flex-direction: column; align-items: stretch; padding: 8px var(--gutter) 20px; }
   .nav.is-open { display: flex; }
@@ -31,7 +31,8 @@
 .btn--navy { background: var(--navy); color: #fff; }
 .btn--blue { background: var(--blue); color: #fff; }
 .btn--outline { background: transparent; color: var(--ink); border-color: var(--ink); }
-.btn:hover { filter: brightness(0.95); color: inherit; }
+.btn:hover { filter: brightness(0.95); }
+.btn--gold:hover, .btn--white:hover, .btn--outline:hover { color: var(--ink); }
 .btn--navy:hover, .btn--blue:hover { color: #fff; }
 .btn-row { display: flex; flex-wrap: wrap; gap: 12px; }
 
@@ -99,6 +100,7 @@
 .card--teal-solid p { color: var(--tint-teal); }
 .card__links { margin-top: auto; display: flex; flex-wrap: wrap; gap: 4px 20px; }
 .card__link { font-weight: 700; text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; }
+.card__link:hover { text-decoration: underline; }
 .card__link--ext { font-weight: 600; color: var(--ink); text-decoration: underline; }
 .icon-tile { flex: none; width: 52px; height: 52px; border-radius: 16px; background: #fff; display: flex; align-items: center; justify-content: center; }
 .icon-tile svg { width: 26px; height: 26px; }
@@ -149,16 +151,18 @@
 .contact__intro h2 { color: #fff; }
 .contact__intro p { font-size: 18px; color: var(--on-dark); }
 .contact__details { display: flex; flex-direction: column; gap: 8px; color: #dbe8f8; }
+.contact__details a { color: inherit; text-underline-offset: 3px; }
+.contact__details a:hover { color: #fff; }
 .form { background: #fff; border-radius: 24px; padding: 28px; display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); }
 .form__full { grid-column: 1 / -1; }
 .form label { font-size: 14px; font-weight: 600; display: flex; flex-direction: column; gap: 6px; }
 .form input, .form select, .form textarea { font: inherit; font-size: 16px; width: 100%; padding: 13px 16px; border: 1px solid var(--line-strong); border-radius: var(--radius-sm); background: #fff; color: var(--ink); }
+.form__field-error { font-size: 12px; color: var(--error); display: none; }
+.form__field-error:not(:empty) { display: block; }
 .form__status { grid-column: 1 / -1; font-size: 15px; color: var(--muted); min-height: 1em; }
-/* Keep the status line styled as before; the SDK injects banner styles for [data-fs-error]. */
-.form .form__status[data-fs-error] { display: block; background: none; border: 0; padding: 0; margin: 0; font-size: 15px; }
-.form .form__status.form__status--success { color: var(--teal-700); }
-.form .form__status.form__status--error { color: var(--red-orange); }
-.form [data-fs-field][aria-invalid="true"] { border-color: var(--red-orange); }
+.form__status--success { color: var(--teal-700); }
+.form__status--error { color: var(--error); }
+.form [aria-invalid="true"] { border-color: var(--error); }
 
 /* ---------- Footer ---------- */
 .site-footer { padding: 40px 0; border-top: 1px solid var(--line); }
@@ -170,3 +174,4 @@
 .card__link--white { color: #fff; }
 .card__link--teal { color: var(--teal-700); }
 .card__link--gold { color: var(--gold-text); }
+.card__link--teal:hover, .card__link--gold:hover { color: var(--ink); }

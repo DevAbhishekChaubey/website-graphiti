@@ -5,24 +5,24 @@
         <h2 class="h2">Let’s talk</h2>
         <p>Bring us the business question. We’ll tell you honestly whether your data can answer it.</p>
         <div class="contact__details">
-          <span>admin@graphitirt.com</span>
+          <a href="mailto:admin@graphitirt.com">admin@graphitirt.com</a>
           <span>Gurgaon, Delhi NCR</span>
         </div>
       </div>
-      <!-- No-JS fallback: Formspree needs a _next field to redirect after a native POST; omitted until the canonical URL is confirmed (CNAME is dev.graphitirt.com). -->
+      <!-- No-JS fallback: native POST submits directly to Formspree; JS enhances it with fetch() and redirects to thank-you.html. -->
       <form class="form" data-contact-form action="https://formspree.io/f/xqpqrlob" method="POST">
-        <label>Name<input name="name" type="text" autocomplete="name" required data-fs-field><span data-fs-error="name"></span></label>
-        <label>Work email<input name="email" type="email" autocomplete="email" required data-fs-field><span data-fs-error="email"></span></label>
+        <label>Name<input name="name" type="text" autocomplete="name" required><span class="form__field-error" data-field-error="name"></span></label>
+        <label>Work email<input name="email" type="email" autocomplete="email" required><span class="form__field-error" data-field-error="email"></span></label>
         <label class="form__full">Interested in
-          <select name="interest" data-fs-field>
+          <select name="interest">
             <option>Mimir</option><option>Qualisense</option><option>Gnetra</option>
             <option>Market research</option><option>Technology and AI services</option>
           </select>
         </label>
-        <label class="form__full">Your question<textarea name="message" rows="3" data-fs-field></textarea></label>
+        <label class="form__full">Your question<textarea name="message" rows="3"></textarea></label>
         <input type="text" name="_gotcha" hidden>
-        <button class="btn btn--gold form__full" type="submit" data-fs-submit-btn>Send message</button>
-        <p class="form__status" role="status" data-fs-error></p>
+        <button class="btn btn--gold form__full" type="submit">Send message</button>
+        <p class="form__status" role="status"></p>
       </form>
     </div>
   </div>

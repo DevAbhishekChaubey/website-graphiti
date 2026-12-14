@@ -91,6 +91,11 @@ describe('site build & GitHub Pages verification', () => {
     assert.ok(workflow.includes('actions/deploy-pages@'), 'Workflow missing actions/deploy-pages');
     assert.ok(workflow.includes('npm run build'), 'Workflow missing npm run build step');
     assert.ok(workflow.includes('npm test'), 'Workflow missing npm test step');
+    assert.equal(
+      fs.existsSync(path.join(ROOT, '.github', 'workflows-tag')),
+      false,
+      'Remove stale duplicate .github/workflows-tag directory'
+    );
   });
 
   it('generates dist/.nojekyll and expands all directives and metadata', () => {
@@ -133,7 +138,60 @@ describe('site build & GitHub Pages verification', () => {
       const expectedActive = settings.nav && headerNavKeys.has(settings.nav) ? 1 : 0;
       const actualActive = (html.match(/aria-current="page"/g) || []).length;
       assert.equal(actualActive, expectedActive, `dist/${page} expected ${expectedActive} aria-current="page", got ${actualActive}`);
+
+      // Valid HTML5 nesting: no block headings or paragraphs inside inline <span> elements
+      const blockInSpan = [...html.matchAll(/<span\b[^>]*>[\s\S]*?<\/span>/gi)]
+        .filter((m) => /<(h[1-6]|p|div)\b/i.test(m[0]));
+      assert.equal(blockInSpan.length, 0, `dist/${page} nests block elements inside <span>`);
+
+      // Public email addresses must be clickable mailto: links
+      const emailCount = (html.match(/admin@graphitirt\.com/g) || []).length;
+      const mailtoCount = (html.match(/href="mailto:admin@graphitirt\.com"/g) || []).length;
+      assert.equal(
+        mailtoCount * 2,
+        emailCount,
+        `dist/${page} has plain-text admin@graphitirt.com not wrapped in a mailto: link`
+      );
+
+      // Zero third-party JS SDK dependencies: contact form submits via native fetch()
+      assert.doesNotMatch(
+        html,
+        /@formspree\/ajax|unpkg\.com/,
+        `dist/${page} must not load third-party @formspree/ajax SDK from unpkg.com`
+      );
+
+      // Footer brand text must be wrapped in a single element beside the icon so flex gap does not split "©" and year (MOB-03)
+      assert.match(
+        html,
+        /<span class="site-footer__brand">\s*<img\b[^>]*>\s*<span>[^<]*<span data-year>/,
+        `dist/${page} .site-footer__brand must wrap copyright copy in a single <span> beside the icon (MOB-03)`
+      );
     }
+
+    // CSS hover contrast guardrails (BUG-01 & BUG-02)
+    const componentsCss = fs.readFileSync(path.join(DIST, 'css', 'components.css'), 'utf8');
+    assert.doesNotMatch(
+      componentsCss,
+      /\.btn:hover\s*\{[^}]*color:\s*inherit/,
+      'components.css: .btn:hover must not use color: inherit (turns white/gold buttons unreadable on dark backgrounds)'
+    );
+    const baseCss = fs.readFileSync(path.join(DIST, 'css', 'base.css'), 'utf8');
+    assert.doesNotMatch(
+      baseCss,
+      /^a:hover\s*\{/m,
+      'base.css: scope global a:hover with :where(a:hover) so it cannot override dark card/link colors'
+    );
+    const pagesCss = fs.readFileSync(path.join(DIST, 'css', 'pages.css'), 'utf8');
+    assert.match(
+      pagesCss,
+      /\.kiki img\s*\{[^}]*max-width:\s*min\(100%,\s*360px\)/,
+      'pages.css: .kiki img must bound max-width to 100% on narrow mobile viewports (MOB-01)'
+    );
+    assert.match(
+      pagesCss,
+      /@media\s*\(max-width:\s*480px\)\s*\{[\s\S]*?\.lever\s*\{[^}]*flex-wrap:\s*wrap/,
+      'pages.css: .lever must wrap on small phone viewports so descriptions do not overflow (MOB-02)'
+    );
   });
 
   it('resolves all local HTML links, assets, and #anchors with case-sensitive relative paths', () => {
