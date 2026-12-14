@@ -32,7 +32,7 @@ PORT=3000 npm run serve
 ### How the pipeline works
 
 ```text
-src/pages/*.html      (7 page bodies with @page metadata & @include tags)
+src/pages/*.html      (8 page bodies with @page metadata & @include tags)
   + src/partials/*.html (shared head, header, footer, contact form)
   + src/css/            (6 modular CSS files)
   + src/js/             (1 small vanilla JS file)
@@ -63,14 +63,15 @@ website-graphiti/
 │   ├── serve.js              # Local HTTP preview server (18 lines, zero dependencies)
 │   └── test-pages.js         # GitHub Pages build, link, anchor & subpath HTTP test suite
 ├── src/                      # SINGLE SOURCE OF TRUTH — edit all website code here
-│   ├── pages/                # One HTML file per page (7 pages total)
+│   ├── pages/                # One HTML file per page (8 pages total)
 │   │   ├── index.html        # Home page
 │   │   ├── mimir.html        # Mimir — Agentic AI modelling
 │   │   ├── qualisense.html   # Qualisense — AI qualitative intelligence + Kiki
 │   │   ├── gnetra.html       # Gnetra — In-store footfall & engagement analytics
 │   │   ├── research.html     # Market research + Technology & AI services
 │   │   ├── work.html         # Anonymised case studies
-│   │   └── about.html        # About Graphiti & principles
+│   │   ├── about.html        # About Graphiti & principles
+│   │   └── thank-you.html    # Contact form confirmation page
 │   ├── partials/             # Reusable HTML fragments injected via <!-- @include name -->
 │   │   ├── head.html         # <!doctype>, <head>, Google Fonts, CSS link, opens <body>
 │   │   ├── header.html       # Sticky top bar, logo, responsive nav, opens <main>
@@ -146,7 +147,7 @@ A lightweight Node `http` static file server for previewing `dist/`:
 | `head.html` | Opens `<!doctype html>`, `<html lang="en">`, `<head>`, and `<body>`. | Inserts `{{title}}` and `{{description}}`, sets `assets/favicon.svg`, preconnects & loads **DM Sans** (400–700) and **Plus Jakarta Sans** (600–800) from Google Fonts, and loads `css/main.css`. Add analytics scripts or Open Graph meta tags here. |
 | `header.html` | Renders the sticky top bar (`<header class="site-header">`) and opens `<main>`. | Official full lockup logo (`assets/logo.svg`, `197×38`) linking to `index.html`, accessible hamburger toggle `.nav-toggle` (`aria-controls="site-nav"`, `aria-expanded="false"`), 6 nav links with `data-nav` attributes (`mimir`, `qualisense`, `gnetra`, `research`, `work`, `about`), and the `Let’s talk` CTA button pointing to `index.html#contact`. |
 | `footer.html` | Closes `</main>`, renders `<footer class="site-footer">`, loads `js/main.js`, and closes `</body></html>`. | Displays official square icon mark (`assets/logo-mark.svg`, `24×24`), `© <span data-year>2026</span> Graphiti Research Technologies · Gurgaon, India`, links to all 6 internal pages + Contact, plus external links to `https://quali-sense.ai` and `https://gnetra.com` (`target="_blank" rel="noopener"`). |
-| `contact.html` | The `#contact` section containing the contact details & inquiry form. | Included **only on `index.html`** — CTA buttons on all other pages link to `index.html#contact`. Contains placeholder `[PUBLIC EMAIL]` / `[PUBLIC PHONE]` text and `<form data-contact-form data-endpoint="">` with inputs `name` (required), `email` (required), `interest` (5 options), `message`, submit button, and accessible `.form__status` (`role="status"`). |
+| `contact.html` | The `#contact` section containing the contact details & inquiry form. | Included **only on `index.html`** — CTA buttons on all other pages link to `index.html#contact`. Displays clickable `mailto:admin@graphitirt.com` and Gurgaon, Delhi NCR details, and renders `<form data-contact-form action="https://formspree.io/f/xqpqrlob" method="POST">` with inputs `name` (required), `email` (required), `interest` (5 options), `message`, hidden `_gotcha` honeypot, submit button, per-field `[data-field-error]` slots, and accessible `.form__status` (`role="status"`). |
 
 ---
 
@@ -171,6 +172,7 @@ Every page follows the exact same skeleton:
 | `research.html` | `research` | `.hero--coral` | 1. Hero (`research.svg`) + 7 industry chips<br>2. **What we research:** 8 service cards + 4-step `.approach` arrow strip<br>3. **`#technology` (dark panel):** `tech.svg` + 3 tiles (Software, AI integration, Research tooling)<br>4. Blue CTA band |
 | `work.html` | `work` | `.hero--navy` | 1. Hero (`work.svg`)<br>2. **7 anonymised case studies** using `.case` cards colour-coded by practice (`--blue` Mimir, `--teal` Qualisense, `--gold` Gnetra, `--grey` Research/Consulting) + 7 industry chips<br>3. Blue CTA band |
 | `about.html` | `about` | `.hero--sky` | 1. Hero (`about.svg`)<br>2. **What we do:** 4 linked summary cards (Research, Mimir, Qualisense, Gnetra)<br>3. **How we work (dark panel):** 5 numbered principles<br>4. **3 highlight cards:** Senior attention (~3 modelling studies at a time), Honest from the start, Based in Gurgaon<br>5. Blue CTA band |
+| `thank-you.html` | *(none)* | `.thankyou` | Post-submission confirmation card (`Email sent` badge, clickable `mailto:admin@graphitirt.com`, links back to `index.html` and `index.html#offers`). |
 
 ---
 
@@ -218,7 +220,7 @@ Edit this single file to update brand colours, typography, radii, shadows, or sp
 
 #### 4. `src/css/components.css` — Reusable UI Library
 Quick reference of classes you can combine anywhere:
-- **Header & Nav:** `.site-header`, `.brand`, `.nav`, `.nav__link` (bold blue on `[aria-current="page"]`), `.nav-toggle` (collapses into dropdown drawer at **`≤ 900px`**).
+- **Header & Nav:** `.site-header`, `.brand`, `.nav`, `.nav__link` (bold blue on `[aria-current="page"]`), `.nav-toggle` (collapses into dropdown drawer at **`≤ 960px`**).
 - **Buttons:** `.btn` + sizes (`.btn--sm`, `.btn--lg`) + styles (`.btn--gold`, `.btn--white`, `.btn--navy`, `.btn--blue`, `.btn--outline`) wrapped in `.btn-row`.
 - **Pills:** `.pill` + `.pill--blue`, `--navy`, `--gold`, `--glass`, `--teal`, `--sand`, `--white`.
 - **Heroes:** `.hero` + `.hero--navy | --blue | --teal | --gold | --coral | --sky`, with heading spans `.accent-gold | -gold-light | -white | -blue`.
@@ -240,23 +242,23 @@ Contains CSS used on only one page:
 #### Responsive Breakpoints Summary
 | Breakpoint | What Changes |
 |---|---|
-| `≤ 900px` | Desktop nav hides; `.nav-toggle` hamburger appears; clicking toggles `.nav.is-open` full-width dropdown. |
+| `≤ 960px` | Desktop nav hides; `.nav-toggle` hamburger appears; clicking toggles `.nav.is-open` full-width dropdown (closes on link click or `Escape`). |
 | `≤ 760px` | `.split`, `.contact`, and `.kiki` collapse from 2 columns to 1 column. |
+| `≤ 420px` | Qualisense `.matrix` scrolls horizontally cleanly inside its card; Gnetra `.zones` shifts to 2 columns. |
 | All widths | `.grid*` classes auto-wrap smoothly using CSS Grid `auto-fit` without media queries; headings scale fluidly via `clamp()`. |
 
 ---
 
-### 3.5 Client-Side JavaScript (`src/js/main.js` — 42 lines)
+### 3.5 Client-Side JavaScript (`src/js/main.js`)
 
-A single self-invoking vanilla JS script with zero dependencies, handling exactly **3 behaviours**:
+A single self-invoking vanilla JS script with zero dependencies, handling **3 behaviours**:
 
-1. **Mobile navigation toggle:** Listens for clicks on `.nav-toggle`, toggles `.is-open` on `#site-nav`, and syncs `aria-expanded` (`"true"` / `"false"`).
+1. **Mobile navigation toggle:** Listens for clicks on `.nav-toggle`, toggles `.is-open` on `#site-nav`, syncs `aria-expanded` (`"true"` / `"false"`), and closes the drawer on nav link click or `Escape`.
 2. **Dynamic copyright year:** Finds `[data-year]` in the footer and replaces the hardcoded fallback (`2026`) with `new Date().getFullYear()`.
-3. **Contact form handler:** Listens for `submit` on `[data-contact-form]`:
-   - Prevents full-page reload (`e.preventDefault()`).
-   - Checks the `data-endpoint` attribute on the `<form>`.
-   - If empty, writes `"The form is not connected yet. Please email us instead."` into `.form__status` and stops.
-   - If populated, displays `"Sending…"`, sends `POST` with `FormData(form)` and `Accept: application/json`, resets the form on HTTP 2xx (`"Thank you. We will be in touch soon."`), or shows an error message on failure.
+3. **Contact form handler:** Listens for `submit` on `[data-contact-form]` and submits via native zero-dependency `fetch()` (`POST`, `FormData`, `Accept: application/json`) to the form's `action` URL (no third-party CDN script required):
+   - Shows `"Sending…"` and disables the submit button while in flight.
+   - Resets the form, updates `.form__status`, and redirects to relative `thank-you.html` on HTTP 2xx.
+   - Parses Formspree's JSON `errors` array to highlight invalid fields (`aria-invalid="true"` + `[data-field-error]`) and displays accessible error feedback on HTTP/network failures.
 
 ---
 
@@ -304,14 +306,10 @@ The root `assets/` directory holds the original 7 Graphiti brand source files (`
 - Edit CSS variables in `src/css/tokens.css`.
 - If you change fonts, also update the Google Fonts `<link>` in `src/partials/head.html`.
 
-### Connect the contact form
+### Update the contact form endpoint
 1. Open `src/partials/contact.html`.
-2. Replace `[PUBLIC EMAIL]` and `[PUBLIC PHONE]` with real details.
-3. Put your form endpoint URL (e.g. Formspree, Basin, or a custom API accepting `multipart/form-data` POST and returning JSON) into `data-endpoint`:
-   ```html
-   <form class="form" data-contact-form data-endpoint="https://formspree.io/f/your-id">
-   ```
-4. Rebuild with `npm run build`. `src/js/main.js` handles the rest automatically.
+2. Update the Formspree form URL in `action="https://formspree.io/f/<id>"`.
+3. Rebuild with `npm run build` and verify with `npm test`. `src/js/main.js` reads `form.getAttribute('action')` automatically.
 
 ### Swap in the real Graphiti logo
 1. Copy/optimize the preferred SVG/PNG from root `assets/` (for example `assets/Graphiti transparent.svg`) into `src/assets/`.
@@ -343,10 +341,10 @@ The site is configured for automatic deployment via [`.github/workflows/deploy.y
 
 ## 6. Pre-Launch Checklist (Open Items in Code)
 
-- [ ] **Contact details:** Replace `[PUBLIC EMAIL]` and `[PUBLIC PHONE]` in `src/partials/contact.html`.
-- [ ] **Contact form endpoint:** Set `data-endpoint` in `src/partials/contact.html` (currently blank, showing a placeholder notice on submit).
+- [x] **Contact details:** Added clickable `admin@graphitirt.com` and Gurgaon, Delhi NCR in `src/partials/contact.html` and `src/pages/thank-you.html`.
+- [x] **Contact form endpoint:** Connected Formspree (`xqpqrlob`) via native zero-dependency `fetch()` with redirect to `thank-you.html` and verified delivery to `admin@graphitirt.com`.
 - [x] **Final logo & favicon:** Replaced placeholder logos with official cropped SVGs (`src/assets/logo.svg`, `src/assets/logo-mark.svg`, `src/assets/favicon.svg`, and the building mark in `src/assets/img/about.svg`).
-- [ ] **External links:** Verify `https://quali-sense.ai` and `https://gnetra.com` are live and serving HTTPS cleanly.
+- [x] **External links:** Verified `https://quali-sense.ai` and `https://gnetra.com` return HTTP 200 over HTTPS cleanly.
 - [ ] **Client anonymity:** Keep all case studies anonymised unless written permission is obtained.
 - [ ] **SEO & analytics:** Add analytics snippet and Open Graph tags in `src/partials/head.html`; add `robots.txt` and `sitemap.xml` if needed (and update `scripts/build.js` to copy them into `dist/`).
 
