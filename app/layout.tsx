@@ -3,12 +3,14 @@ import { Archivo, Inter } from "next/font/google";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import LeadModal from "@/components/LeadModal";
+import SmoothScroll from "@/components/SmoothScroll";
 import "@/styles/tokens.css";
 import "@/styles/base.css";
 import "@/styles/components.css";
 import "@/styles/sections.css";
 import "@/styles/misc.css";
 import "@/styles/art.css";
+import "lenis/dist/lenis.css";
 
 const archivo = Archivo({
   subsets: ["latin"],
@@ -41,6 +43,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <Footer />
         </div>
         <LeadModal />
+        <SmoothScroll />
       </body>
     </html>
   );

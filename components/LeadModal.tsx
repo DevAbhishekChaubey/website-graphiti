@@ -46,12 +46,16 @@ export default function LeadModal() {
       submitBtn.textContent = "Submit";
       root.hidden = false;
       root.classList.add("is-open");
+      document.body.style.overflow = "hidden";
+      window.dispatchEvent(new Event("graphiti:lenis-stop"));
       show(1);
     }
 
     function close() {
       root.classList.remove("is-open");
       root.hidden = true;
+      document.body.style.overflow = "";
+      window.dispatchEvent(new Event("graphiti:lenis-start"));
       const last = state.lastFocus as HTMLElement | null;
       if (last && last.focus) last.focus();
     }
