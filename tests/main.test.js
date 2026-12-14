@@ -57,7 +57,7 @@ function createElement(attrs = {}) {
   };
 }
 
-function runMainJs({ elements = {}, windowObj = {}, fetchImpl } = {}) {
+function runMainJs({ elements = {}, windowObj = {} } = {}) {
   const selectors = { ...elements };
   const docListeners = new Map();
   const document = {
@@ -76,55 +76,14 @@ function runMainJs({ elements = {}, windowObj = {}, fetchImpl } = {}) {
     },
   };
 
-  class MockFormData {
-    constructor(form) {
-      this.form = form;
-    }
-  }
-
   const sandbox = {
     document,
     window: windowObj,
     Date,
-    FormData: MockFormData,
-    fetch: fetchImpl,
   };
 
   vm.runInNewContext(MAIN_JS, sandbox, { filename: 'src/js/main.js' });
-  return { windowObj, document, MockFormData };
-}
-
-function createContactForm(action = 'https://formspree.io/f/xqpqrlob') {
-  const status = createElement();
-  const submitBtn = createElement({ type: 'submit' });
-  const nameField = createElement({ name: 'name' });
-  const emailField = createElement({ name: 'email' });
-  const nameError = createElement({ 'data-field-error': 'name' });
-  const emailError = createElement({ 'data-field-error': 'email' });
-  const form = createElement(action ? { action } : {});
-
-  const map = {
-    '.form__status': status,
-    '[type="submit"]': submitBtn,
-    '[name="name"]': nameField,
-    '[name="email"]': emailField,
-    '[data-field-error="name"]': nameError,
-    '[data-field-error="email"]': emailError,
-  };
-  form.querySelector = (sel) => map[sel] || null;
-  form.querySelectorAll = (sel) => {
-    if (sel === '[data-field-error]') return [nameError, emailError];
-    if (sel === '[aria-invalid="true"]') {
-      return [nameField, emailField].filter((el) => el.getAttribute('aria-invalid') === 'true');
-    }
-    return [];
-  };
-
-  return { form, status, submitBtn, nameField, emailField, nameError, emailError };
-}
-
-function flushPromises() {
-  return new Promise((resolve) => setImmediate(resolve));
+  return { windowObj, document };
 }
 
 describe('src/js/main.js', () => {
@@ -180,105 +139,66 @@ describe('src/js/main.js', () => {
     assert.equal(yearEl.textContent, new Date().getFullYear());
   });
 
-  it('shows an unconfigured message when the contact form has no action URL', async () => {
-    const { form, status } = createContactForm('');
-    let fetchCalls = 0;
-    runMainJs({
-      elements: { '[data-contact-form]': form },
-      fetchImpl: () => { fetchCalls += 1; return Promise.resolve({ ok: true }); },
-    });
+  it('queues Formspree initForm and handles onSubmit, onSuccess, onError, and onFailure', () => {
+    const status = createElement();
+    const form = createElement();
+    form.querySelector = (sel) => (sel === '.form__status' ? status : null);
 
-    let prevented = false;
-    form.dispatch('submit', { preventDefault: () => { prevented = true; } });
-    await flushPromises();
+    const { windowObj } = runMainJs({ elements: { '[data-contact-form]': form } });
 
-    assert.equal(prevented, true);
-    assert.equal(fetchCalls, 0);
-    assert.equal(status.textContent, 'The form is not connected yet. Please email us instead.');
-  });
+    assert.equal(typeof windowObj.formspree, 'function');
+    assert.equal(windowObj.formspree.q.length, 1);
+    const [cmd, config] = windowObj.formspree.q[0];
+    assert.equal(cmd, 'initForm');
+    assert.equal(config.formElement, form);
+    assert.equal(config.formId, 'xqpqrlob');
 
-  it('submits the contact form via fetch(), resets, and redirects to thank-you.html on 200 OK', async () => {
-    const { form, status, submitBtn } = createContactForm('https://formspree.io/f/xqpqrlob');
-    const redirects = [];
-    const calls = [];
-    let resolveFetch;
-    const fetchImpl = (url, opts) => {
-      calls.push({ url, opts });
-      return new Promise((resolve) => { resolveFetch = resolve; });
-    };
-
-    const { MockFormData } = runMainJs({
-      elements: { '[data-contact-form]': form },
-      windowObj: { location: { assign: (url) => redirects.push(url) } },
-      fetchImpl,
-    });
-
-    form.dispatch('submit', { preventDefault: () => {} });
+    config.onSubmit();
     assert.equal(status.textContent, 'Sending…');
-    assert.equal(submitBtn.disabled, true);
-    assert.equal(calls.length, 1);
-    assert.equal(calls[0].url, 'https://formspree.io/f/xqpqrlob');
-    assert.equal(calls[0].opts.method, 'POST');
-    assert.equal(calls[0].opts.headers.Accept, 'application/json');
-    assert.ok(calls[0].opts.body instanceof MockFormData);
-    assert.deepEqual(redirects, []);
 
-    resolveFetch({ ok: true, json: () => Promise.resolve({ ok: true }) });
-    await flushPromises();
-
+    config.onSuccess();
     assert.equal(form.resetCalled, 1);
-    assert.equal(submitBtn.disabled, false);
     assert.equal(status.classList.contains('form__status--success'), true);
     assert.equal(status.classList.contains('form__status--error'), false);
     assert.equal(status.textContent, 'Thank you. We will be in touch soon.');
-    assert.deepEqual(redirects, ['thank-you.html']);
+
+    config.onError({}, { getAllFieldErrors: () => [{ field: 'email' }] });
+    assert.equal(status.classList.contains('form__status--error'), true);
+    assert.equal(status.classList.contains('form__status--success'), false);
+    assert.equal(status.textContent, 'Please check the highlighted fields and try again.');
+
+    config.onError({}, { getAllFieldErrors: () => [] });
+    assert.equal(status.textContent, 'Something went wrong. Please email us instead.');
+
+    config.onError({}, null);
+    assert.equal(status.textContent, 'Something went wrong. Please email us instead.');
+
+    config.onFailure();
+    assert.equal(status.classList.contains('form__status--error'), true);
+    assert.equal(status.textContent, 'Something went wrong. Please email us instead.');
   });
 
-  it('renders per-field errors on 422, handles server/network errors, and does not redirect', async () => {
-    const { form, status, submitBtn, emailField, emailError } = createContactForm('https://formspree.io/f/xqpqrlob');
+  it('redirects to the thank you page only after a successful submission', () => {
+    const status = createElement();
+    const form = createElement();
+    form.querySelector = (sel) => (sel === '.form__status' ? status : null);
     const redirects = [];
-    let nextFetch;
-    runMainJs({
-      elements: { '[data-contact-form]': form },
-      windowObj: { location: { assign: (url) => redirects.push(url) } },
-      fetchImpl: () => nextFetch(),
-    });
+    const windowObj = { location: { assign: (url) => redirects.push(url) } };
 
-    // 1. Validation error (HTTP 422) with field error payload
-    nextFetch = () => Promise.resolve({
-      ok: false,
-      json: () => Promise.resolve({ errors: [{ field: 'email', message: 'should be an email' }] }),
-    });
-    form.dispatch('submit', { preventDefault: () => {} });
-    await flushPromises();
+    runMainJs({ elements: { '[data-contact-form]': form }, windowObj });
+    const [, config] = windowObj.formspree.q[0];
 
-    assert.equal(status.classList.contains('form__status--error'), true);
-    assert.equal(status.textContent, 'Please check the highlighted fields and try again.');
-    assert.equal(emailError.textContent, 'should be an email');
-    assert.equal(emailField.getAttribute('aria-invalid'), 'true');
-    assert.equal(submitBtn.disabled, false);
+    config.onSubmit();
     assert.deepEqual(redirects, []);
 
-    // 2. Server error (HTTP 500) clears stale field errors and shows fallback message
-    nextFetch = () => Promise.resolve({ ok: false, json: () => Promise.resolve({ error: 'Server error' }) });
-    form.dispatch('submit', { preventDefault: () => {} });
-    await flushPromises();
-
-    assert.equal(emailError.textContent, '');
-    assert.equal(emailField.getAttribute('aria-invalid'), null);
-    assert.equal(status.classList.contains('form__status--error'), true);
-    assert.equal(status.textContent, 'Something went wrong. Please email us instead.');
+    config.onError({}, { getAllFieldErrors: () => [{ field: 'email' }] });
     assert.deepEqual(redirects, []);
 
-    // 3. Network failure
-    nextFetch = () => Promise.reject(new TypeError('Failed to fetch'));
-    form.dispatch('submit', { preventDefault: () => {} });
-    await flushPromises();
-
-    assert.equal(status.classList.contains('form__status--error'), true);
-    assert.equal(status.textContent, 'Something went wrong. Please email us instead.');
-    assert.equal(submitBtn.disabled, false);
+    config.onFailure();
     assert.deepEqual(redirects, []);
+
+    config.onSuccess();
+    assert.deepEqual(redirects, ['thank-you.html']);
   });
 
   it('runs cleanly when optional DOM elements are absent', () => {

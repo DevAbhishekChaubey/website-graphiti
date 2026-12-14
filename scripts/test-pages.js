@@ -153,11 +153,13 @@ describe('site build & GitHub Pages verification', () => {
         `dist/${page} has plain-text admin@graphitirt.com not wrapped in a mailto: link`
       );
 
-      // Zero third-party JS SDK dependencies: contact form submits via native fetch()
-      assert.doesNotMatch(
-        html,
-        /@formspree\/ajax|unpkg\.com/,
-        `dist/${page} must not load third-party @formspree/ajax SDK from unpkg.com`
+      // Load Formspree AJAX SDK only on pages that actually render the contact form
+      const hasContactForm = html.includes('data-contact-form');
+      const hasFormspreeSdk = html.includes('@formspree/ajax');
+      assert.equal(
+        hasFormspreeSdk,
+        hasContactForm,
+        `dist/${page} should include @formspree/ajax if and only if it has data-contact-form`
       );
 
       // Footer brand text must be wrapped in a single element beside the icon so flex gap does not split "©" and year (MOB-03)

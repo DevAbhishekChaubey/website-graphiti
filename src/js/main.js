@@ -30,93 +30,44 @@
   var year = document.querySelector('[data-year]');
   if (year) year.textContent = new Date().getFullYear();
 
-  // Contact form — zero-dependency AJAX submit to Formspree.
+  // Contact form — submitted by the Formspree AJAX SDK loaded in contact.html.
   var form = document.querySelector('[data-contact-form]');
   if (form) {
     var status = form.querySelector('.form__status');
-    var submitBtn = form.querySelector('[type="submit"]');
-    var submitting = false;
-
-    function clearFieldErrors() {
-      var errors = form.querySelectorAll('[data-field-error]');
-      for (var i = 0; i < errors.length; i++) errors[i].textContent = '';
-      var invalid = form.querySelectorAll('[aria-invalid="true"]');
-      for (var j = 0; j < invalid.length; j++) invalid[j].removeAttribute('aria-invalid');
-    }
-
-    function setStatus(message, type) {
-      if (!status) return;
-      status.classList.remove('form__status--success', 'form__status--error');
-      if (type) status.classList.add('form__status--' + type);
-      status.textContent = message;
-    }
-
-    function applyFieldErrors(errors) {
-      var matched = false;
-      for (var i = 0; i < errors.length; i++) {
-        var field = errors[i] && errors[i].field;
-        if (!field || !/^[\w-]+$/.test(field)) continue;
-        var errorEl = form.querySelector('[data-field-error="' + field + '"]');
-        var inputEl = form.querySelector('[name="' + field + '"]');
-        if (errorEl) errorEl.textContent = errors[i].message || 'Invalid value';
-        if (inputEl) inputEl.setAttribute('aria-invalid', 'true');
-        matched = true;
+    // Queue-stub so init works whether the SDK has loaded yet or not.
+    var formspree = window.formspree = window.formspree || function () {
+      (window.formspree.q = window.formspree.q || []).push(arguments);
+    };
+    formspree('initForm', {
+      formElement: form,
+      formId: 'xqpqrlob',
+      onSubmit: function () {
+        status.classList.remove('form__status--success', 'form__status--error');
+        status.textContent = 'Sending…';
+      },
+      onSuccess: function () {
+        form.reset();
+        status.classList.remove('form__status--error');
+        status.classList.add('form__status--success');
+        status.textContent = 'Thank you. We will be in touch soon.';
+        // Relative path keeps the redirect working on the custom domain and the GitHub Pages subpath.
+        if (window.location && typeof window.location.assign === 'function') {
+          window.location.assign('thank-you.html');
+        }
+      },
+      onError: function (context, error) {
+        status.classList.remove('form__status--success');
+        status.classList.add('form__status--error');
+        var hasFieldErrors = error && typeof error.getAllFieldErrors === 'function' && error.getAllFieldErrors().length;
+        status.textContent = hasFieldErrors
+          ? 'Please check the highlighted fields and try again.'
+          : 'Something went wrong. Please email us instead.';
+      },
+      onFailure: function () {
+        status.classList.remove('form__status--success');
+        status.classList.add('form__status--error');
+        status.textContent = 'Something went wrong. Please email us instead.';
       }
-      return matched;
-    }
-
-    function finish() {
-      submitting = false;
-      if (submitBtn) submitBtn.disabled = false;
-    }
-
-    form.addEventListener('submit', function (e) {
-      e.preventDefault();
-      if (submitting) return;
-      var endpoint = form.getAttribute('action');
-      if (!endpoint) {
-        setStatus('The form is not connected yet. Please email us instead.', 'error');
-        return;
-      }
-      submitting = true;
-      clearFieldErrors();
-      setStatus('Sending…');
-      if (submitBtn) submitBtn.disabled = true;
-
-      fetch(endpoint, {
-        method: 'POST',
-        body: new FormData(form),
-        headers: { Accept: 'application/json' }
-      })
-        .then(function (res) {
-          return res.json()
-            .catch(function () { return {}; })
-            .then(function (data) { return { ok: res.ok, data: data }; });
-        })
-        .then(function (result) {
-          finish();
-          if (result.ok) {
-            form.reset();
-            setStatus('Thank you. We will be in touch soon.', 'success');
-            // Relative path keeps the redirect working on the custom domain and the GitHub Pages subpath.
-            if (window.location && typeof window.location.assign === 'function') {
-              window.location.assign('thank-you.html');
-            }
-            return;
-          }
-          var list = result.data && Array.isArray(result.data.errors) ? result.data.errors : [];
-          var hasFieldErrors = applyFieldErrors(list);
-          setStatus(
-            hasFieldErrors
-              ? 'Please check the highlighted fields and try again.'
-              : 'Something went wrong. Please email us instead.',
-            'error'
-          );
-        })
-        .catch(function () {
-          finish();
-          setStatus('Something went wrong. Please email us instead.', 'error');
-        });
     });
   }
 })();

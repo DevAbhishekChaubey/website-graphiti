@@ -147,7 +147,7 @@ A lightweight Node `http` static file server for previewing `dist/`:
 | `head.html` | Opens `<!doctype html>`, `<html lang="en">`, `<head>`, and `<body>`. | Inserts `{{title}}` and `{{description}}`, sets `assets/favicon.svg`, preconnects & loads **DM Sans** (400–700) and **Plus Jakarta Sans** (600–800) from Google Fonts, and loads `css/main.css`. Add analytics scripts or Open Graph meta tags here. |
 | `header.html` | Renders the sticky top bar (`<header class="site-header">`) and opens `<main>`. | Official full lockup logo (`assets/logo.svg`, `197×38`) linking to `index.html`, accessible hamburger toggle `.nav-toggle` (`aria-controls="site-nav"`, `aria-expanded="false"`), 6 nav links with `data-nav` attributes (`mimir`, `qualisense`, `gnetra`, `research`, `work`, `about`), and the `Let’s talk` CTA button pointing to `index.html#contact`. |
 | `footer.html` | Closes `</main>`, renders `<footer class="site-footer">`, loads `js/main.js`, and closes `</body></html>`. | Displays official square icon mark (`assets/logo-mark.svg`, `24×24`), `© <span data-year>2026</span> Graphiti Research Technologies · Gurgaon, India`, links to all 6 internal pages + Contact, plus external links to `https://quali-sense.ai` and `https://gnetra.com` (`target="_blank" rel="noopener"`). |
-| `contact.html` | The `#contact` section containing the contact details & inquiry form. | Included **only on `index.html`** — CTA buttons on all other pages link to `index.html#contact`. Displays clickable `mailto:admin@graphitirt.com` and Gurgaon, Delhi NCR details, and renders `<form data-contact-form action="https://formspree.io/f/xqpqrlob" method="POST">` with inputs `name` (required), `email` (required), `interest` (5 options), `message`, hidden `_gotcha` honeypot, submit button, per-field `[data-field-error]` slots, and accessible `.form__status` (`role="status"`). |
+| `contact.html` | The `#contact` section containing the contact details & inquiry form. | Included **only on `index.html`** — CTA buttons on all other pages link to `index.html#contact`. Displays clickable `mailto:admin@graphitirt.com` and Gurgaon, Delhi NCR details, loads `@formspree/ajax@1` (`defer`) scoped only to pages with the form, and renders `<form data-contact-form action="https://formspree.io/f/xqpqrlob" method="POST">` with inputs `name` (required), `email` (required), `interest` (5 options), `message`, hidden `_gotcha` honeypot, submit button, and accessible `.form__status` (`role="status"`). |
 
 ---
 
@@ -255,10 +255,10 @@ A single self-invoking vanilla JS script with zero dependencies, handling **3 be
 
 1. **Mobile navigation toggle:** Listens for clicks on `.nav-toggle`, toggles `.is-open` on `#site-nav`, syncs `aria-expanded` (`"true"` / `"false"`), and closes the drawer on nav link click or `Escape`.
 2. **Dynamic copyright year:** Finds `[data-year]` in the footer and replaces the hardcoded fallback (`2026`) with `new Date().getFullYear()`.
-3. **Contact form handler:** Listens for `submit` on `[data-contact-form]` and submits via native zero-dependency `fetch()` (`POST`, `FormData`, `Accept: application/json`) to the form's `action` URL (no third-party CDN script required):
-   - Shows `"Sending…"` and disables the submit button while in flight.
-   - Resets the form, updates `.form__status`, and redirects to relative `thank-you.html` on HTTP 2xx.
-   - Parses Formspree's JSON `errors` array to highlight invalid fields (`aria-invalid="true"` + `[data-field-error]`) and displays accessible error feedback on HTTP/network failures.
+3. **Contact form handler:** Queues `window.formspree('initForm', ...)` for the `@formspree/ajax@1` SDK loaded in `src/partials/contact.html` (required for Formspree Formshield session telemetry):
+   - Shows `"Sending…"` on `onSubmit`.
+   - Resets the form, updates `.form__status`, and redirects to relative `thank-you.html` on `onSuccess`.
+   - Displays inline field errors / accessible status messages on `onError` and `onFailure`.
 
 ---
 
@@ -307,9 +307,9 @@ The root `assets/` directory holds the original 7 Graphiti brand source files (`
 - If you change fonts, also update the Google Fonts `<link>` in `src/partials/head.html`.
 
 ### Update the contact form endpoint
-1. Open `src/partials/contact.html`.
-2. Update the Formspree form URL in `action="https://formspree.io/f/<id>"`.
-3. Rebuild with `npm run build` and verify with `npm test`. `src/js/main.js` reads `form.getAttribute('action')` automatically.
+1. Open `src/partials/contact.html` and `src/js/main.js`.
+2. Update the Formspree form ID in `action="https://formspree.io/f/<id>"` (`contact.html`) and `formId: '<id>'` (`main.js`).
+3. Rebuild with `npm run build` and verify with `npm test`.
 
 ### Swap in the real Graphiti logo
 1. Copy/optimize the preferred SVG/PNG from root `assets/` (for example `assets/Graphiti transparent.svg`) into `src/assets/`.
@@ -342,7 +342,7 @@ The site is configured for automatic deployment via [`.github/workflows/deploy.y
 ## 6. Pre-Launch Checklist (Open Items in Code)
 
 - [x] **Contact details:** Added clickable `admin@graphitirt.com` and Gurgaon, Delhi NCR in `src/partials/contact.html` and `src/pages/thank-you.html`.
-- [x] **Contact form endpoint:** Connected Formspree (`xqpqrlob`) via native zero-dependency `fetch()` with redirect to `thank-you.html` and verified delivery to `admin@graphitirt.com`.
+- [x] **Contact form endpoint:** Connected Formspree (`xqpqrlob`) via `@formspree/ajax@1` (scoped to `contact.html`) with redirect to `thank-you.html` and verified delivery to `admin@graphitirt.com`.
 - [x] **Final logo & favicon:** Replaced placeholder logos with official cropped SVGs (`src/assets/logo.svg`, `src/assets/logo-mark.svg`, `src/assets/favicon.svg`, and the building mark in `src/assets/img/about.svg`).
 - [x] **External links:** Verified `https://quali-sense.ai` and `https://gnetra.com` return HTTP 200 over HTTPS cleanly.
 - [ ] **Client anonymity:** Keep all case studies anonymised unless written permission is obtained.
