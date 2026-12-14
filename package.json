@@ -6,8 +6,7 @@
   "scripts": {
     "dev": "NODE_OPTIONS='--no-experimental-webstorage' next dev",
     "build": "next build",
-    "start": "next start",
-    "build:legacy": "node build.mjs"
+    "start": "next start"
   },
   "dependencies": {
     "lenis": "^1.3.8",
