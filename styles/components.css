@@ -77,3 +77,29 @@
   .lead__phone { width: 100%; margin-top: 8px; }
 }
 [hidden] { display: none !important; }
+
+/* ---------- page entrance (subtle, static-export safe) ---------- */
+@keyframes page-fade-in {
+  from { opacity: 0; transform: translate3d(0, 10px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+.page-enter {
+  animation: page-fade-in 520ms cubic-bezier(0.23, 1, 0.32, 1) both;
+  will-change: opacity, transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-enter {
+    animation: none;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* ---------- interactive card depth (pointer devices only) ---------- */
+@media (hover: hover) and (pointer: fine) {
+  .card-fx {
+    transform-style: preserve-3d;
+    backface-visibility: hidden;
+  }
+}
