@@ -3,7 +3,7 @@
 import { useEffect } from "react";
 
 const GRAPHITI = {
-  formspreeEndpoint: "https://formspree.io/f/YOUR_FORM_ID",
+  formspreeEndpoint: "https://formspree.io/f/xqpqrlob",
   fallbackEmail: "admin@graphitirt.com",
 };
 
