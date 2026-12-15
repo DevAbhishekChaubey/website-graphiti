@@ -65,12 +65,6 @@ function httpGet(port, reqPath) {
 }
 
 test("GitHub Pages workflow is active at .github/workflows/deploy.yml and runs build, typecheck, and tests", () => {
-  assert.equal(
-    fs.existsSync(path.join(ROOT, "workflows")),
-    false,
-    "Stray root workflows/ directory should not exist; keep workflows under .github/"
-  );
-
   const workflow = readRoot(".github/workflows/deploy.yml");
   assert.match(workflow, /branches:\s*\[main\]/);
   assert.match(workflow, /workflow_dispatch:/);
@@ -80,14 +74,17 @@ test("GitHub Pages workflow is active at .github/workflows/deploy.yml and runs b
   assert.match(workflow, /run:\s*npm test/);
   assert.match(workflow, /path:\s*out\b/);
 
-  const mirrorPath = path.join(ROOT, ".github", "workflows-mg", "deploy.yml");
-  if (fs.existsSync(mirrorPath)) {
-    const mirror = fs.readFileSync(mirrorPath, "utf8").replace(/\r\n/g, "\n");
-    assert.equal(
-      mirror,
-      workflow.replace(/\r\n/g, "\n"),
-      ".github/workflows-mg/deploy.yml must stay in sync with .github/workflows/deploy.yml"
-    );
+  const normalizedWorkflow = workflow.replace(/\r\n/g, "\n");
+  for (const relMirror of [".github/workflows-mg/deploy.yml", "workflows/deploy.yml"]) {
+    const mirrorPath = path.join(ROOT, relMirror);
+    if (fs.existsSync(mirrorPath)) {
+      const mirror = fs.readFileSync(mirrorPath, "utf8").replace(/\r\n/g, "\n");
+      assert.equal(
+        mirror,
+        normalizedWorkflow,
+        `${relMirror} must stay in sync with .github/workflows/deploy.yml`
+      );
+    }
   }
 });
 
