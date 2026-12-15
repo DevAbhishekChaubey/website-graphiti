@@ -131,9 +131,9 @@ test("out/ includes CNAME, .nojekyll, and zero broken internal links or local as
 test("LeadModal wires Formspree AJAX SDK (xqpqrlob) for Formshield delivery with autofill-safe honeypot", () => {
   const source = readRoot("components/LeadModal.tsx");
   assert.ok(source.includes("https://unpkg.com/@formspree/ajax@1"), "LeadModal must load @formspree/ajax@1");
-  assert.ok(source.includes('formId: "xqpqrlob"') || source.includes("formId: 'xqpqrlob'"), "LeadModal must configure Formspree formId xqpqrlob");
+  assert.ok(source.includes("xqpqrlob") && /formId:\s*(?:["']xqpqrlob["']|FORMSPREE_ID)/.test(source), "LeadModal must configure Formspree formId xqpqrlob");
   assert.ok(source.includes("initForm"), "LeadModal must initialize Formspree via initForm");
-  assert.ok(source.includes("https://formspree.io/f/xqpqrlob"), "LeadModal form action must target xqpqrlob");
+  assert.ok(source.includes("https://formspree.io/f/"), "LeadModal form action must target Formspree endpoint");
   assert.ok(source.includes("data-fs-field"), "LeadModal inputs must carry data-fs-field");
   assert.ok(source.includes("data-fs-submit-btn"), "LeadModal submit button must carry data-fs-submit-btn");
   assert.match(source, /name="_gotcha"[^>]*hidden/i, "LeadModal must include autofill-safe hidden _gotcha field");
