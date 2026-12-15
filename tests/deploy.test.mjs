@@ -14,6 +14,7 @@ const HTML_PAGES = [
   "multimodal-research/index.html",
   "footfall-tracking/index.html",
   "about/index.html",
+  "thank-you/index.html",
 ];
 
 function readRoot(relPath) {
@@ -136,11 +137,18 @@ test("LeadModal wires Formspree AJAX SDK (xqpqrlob) for Formshield delivery with
   assert.ok(source.includes("data-fs-field"), "LeadModal inputs must carry data-fs-field");
   assert.ok(source.includes("data-fs-submit-btn"), "LeadModal submit button must carry data-fs-submit-btn");
   assert.match(source, /name="_gotcha"[^>]*hidden/i, "LeadModal must include autofill-safe hidden _gotcha field");
+  assert.ok(source.includes("aria-busy"), "LeadModal must manage aria-busy state during submission");
+  assert.ok(source.includes('role="alert"'), "LeadModal error box must expose role=alert");
+  assert.ok(source.includes("submitBtn.hidden = false"), "LeadModal failure state must keep Submit visible for retry");
+  assert.ok(source.includes('"/thank-you/"'), "LeadModal must redirect to /thank-you/ on success");
   assert.doesNotMatch(source, /YOUR_FORM_ID/, "LeadModal must not contain placeholder YOUR_FORM_ID");
 
   const homeHtml = readOut("index.html");
   assert.ok(homeHtml.includes('action="https://formspree.io/f/xqpqrlob"'), "Exported HTML must include Formspree form action");
   assert.ok(homeHtml.includes('name="_gotcha"'), "Exported HTML must include _gotcha honeypot");
+
+  const thankYouHtml = readOut("thank-you/index.html");
+  assert.match(thankYouHtml, /<meta[^>]+name="robots"[^>]+content="noindex,\s*follow"/i, "/thank-you/ must be noindex");
 });
 
 test("scripts/serve.mjs serves exported out/ routes, SEO/AI files, 404s, and blocks path traversal", async () => {
@@ -158,6 +166,7 @@ test("scripts/serve.mjs serves exported out/ routes, SEO/AI files, 404s, and blo
       ["/multimodal-research/", "text/html"],
       ["/footfall-tracking/", "text/html"],
       ["/about/", "text/html"],
+      ["/thank-you/", "text/html"],
       ["/robots.txt", "text/plain"],
       ["/sitemap.xml", "application/xml"],
       ["/llms.txt", "text/plain"],

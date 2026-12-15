@@ -103,3 +103,18 @@
     backface-visibility: hidden;
   }
 }
+
+/* ---------- thank you page ---------- */
+.thankyou { min-height: clamp(420px, 58vh, 680px); display: grid; place-items: center; padding: clamp(36px, 6vw, 88px) clamp(20px, 5vw, 80px); background: var(--page-2); border-bottom: 1px solid rgba(42,27,29,.06); }
+.thankyou__inner { width: min(760px, 100%); margin: 0 auto; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 18px; }
+.thankyou__inner .eyebrow--accent { align-self: center; }
+.thankyou__mark { width: 68px; height: 68px; border-radius: 50%; display: grid; place-items: center; background: var(--page-3); border: 1px solid rgba(42,27,29,.14); color: var(--accent); margin: 6px 0 2px; }
+.thankyou__title { margin: 0; font-family: var(--font-head); font-size: clamp(38px, 6vw, 72px); line-height: 1.04; letter-spacing: -0.035em; font-weight: 700; color: var(--ink); max-width: 12em; }
+.thankyou__text { margin: 0; font-size: clamp(18px, 2.2vw, 24px); line-height: 1.6; color: var(--muted); max-width: 30em; }
+.thankyou__actions { justify-content: center; margin-top: 10px; }
+
+@media (max-width: 700px) {
+  .thankyou { min-height: 52vh; padding: 40px 20px 48px; }
+  .thankyou__inner { gap: 16px; }
+  .thankyou__mark { width: 60px; height: 60px; }
+}

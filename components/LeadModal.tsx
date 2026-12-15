@@ -1,6 +1,7 @@
 "use client";
 
 import Script from "next/script";
+import { useRouter } from "next/navigation";
 import { useEffect, useRef } from "react";
 
 const GRAPHITI = {
@@ -21,6 +22,9 @@ declare global {
 }
 
 export default function LeadModal() {
+  const router = useRouter();
+  const routerRef = useRef(router);
+  routerRef.current = router;
   const sdkReadyRef = useRef(false);
 
   useEffect(() => {
@@ -77,14 +81,19 @@ export default function LeadModal() {
       if (first) first.focus();
     }
 
+    function resetSubmitButton() {
+      submitBtn.disabled = false;
+      submitBtn.removeAttribute("aria-busy");
+      submitBtn.textContent = "Submit";
+    }
+
     function open() {
       state.lastFocus = document.activeElement;
       state.product = "";
       errorBox.hidden = true;
       mailtoBtn.hidden = true;
       submitBtn.hidden = false;
-      submitBtn.disabled = false;
-      submitBtn.textContent = "Submit";
+      resetSubmitButton();
       root.hidden = false;
       root.classList.add("is-open");
       document.body.style.overflow = "hidden";
@@ -132,9 +141,11 @@ export default function LeadModal() {
       subjectIn.value = "Website enquiry: " + state.product;
     }
 
-    function resetSubmitButton() {
-      submitBtn.disabled = false;
-      submitBtn.textContent = "Submit";
+    function completeSubmission() {
+      form.reset();
+      resetSubmitButton();
+      close();
+      routerRef.current.push("/thank-you/");
     }
 
     function showFailure() {
@@ -150,13 +161,15 @@ export default function LeadModal() {
         encodeURIComponent(messageText());
       errorBox.hidden = false;
       mailtoBtn.hidden = false;
-      submitBtn.hidden = true;
+      submitBtn.hidden = false;
       resetSubmitButton();
     }
 
     function submitWithFetchFallback() {
       if (submitBtn.disabled) return;
+      errorBox.hidden = true;
       submitBtn.disabled = true;
+      submitBtn.setAttribute("aria-busy", "true");
       submitBtn.textContent = "Sending…";
       fetch(cfg.formspreeEndpoint, {
         method: "POST",
@@ -165,9 +178,7 @@ export default function LeadModal() {
       })
         .then((res) => {
           if (!res.ok) throw new Error("Formspree " + res.status);
-          form.reset();
-          resetSubmitButton();
-          show("done");
+          completeSubmission();
         })
         .catch(() => {
           showFailure();
@@ -191,12 +202,11 @@ export default function LeadModal() {
           errorBox.hidden = true;
           mailtoBtn.hidden = true;
           submitBtn.disabled = true;
+          submitBtn.setAttribute("aria-busy", "true");
           submitBtn.textContent = "Sending…";
         },
         onSuccess: () => {
-          form.reset();
-          resetSubmitButton();
-          show("done");
+          completeSubmission();
         },
         onError: () => {
           showFailure();
@@ -413,7 +423,7 @@ export default function LeadModal() {
             <input type="hidden" id="lead-page-input" name="page" data-fs-field />
             <input type="hidden" id="lead-subject-input" name="_subject" data-fs-field />
             <input type="text" name="_gotcha" hidden />
-            <p className="lead__error" id="lead-error" role="status" hidden>
+            <p className="lead__error" id="lead-error" role="alert" aria-live="assertive" hidden>
               We couldn’t send this just now. Please email us at <b id="lead-fallback-email"></b>, or use the button below to open your email app with the message ready.
             </p>
             <div className="lead__actions">
