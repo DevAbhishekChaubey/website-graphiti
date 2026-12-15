@@ -1,0 +1,172 @@
+# Graphiti Research Technologies — Full Site Reference
+
+> Canonical URL: https://graphitirt.com/
+> Summary Index: https://graphitirt.com/llms.txt
+> Location: Gurgaon, India
+> Contact: Interactive enquiry form available on every page at https://graphitirt.com/
+
+---
+
+## 1. Company Overview (https://graphitirt.com/ and https://graphitirt.com/about/)
+
+Graphiti Research Technologies is an AI-native market research company headquartered in Gurgaon, India. It combines researchers (with agency-side, client-side, engineering, and business experience) alongside an in-house AI and software engineering team.
+
+### Core Approach — "Measured AI. Rigour intact."
+1. **AI where it removes a limit**: Applied where AI makes a study deeper, larger, or better observed.
+2. **Every output traceable**: Every finding links directly back to its underlying evidence.
+3. **Researchers check every step**: Human researchers review every stage and can edit or override AI outputs.
+4. **Speed matched to the decision**: Fast turnaround tailored to the business decision without sacrificing methodological rigour.
+
+### What Sets Graphiti Apart
+- **Study design comes first**: Methods are combined to fit the question, drawing on experience in segmentation, usage, and attitude studies.
+- **AI at the right point**: AI removes scale or speed limits while researchers remain accountable for findings.
+- **We build what's missing**: When no suitable research instrument exists, Graphiti's in-house software team builds one.
+
+### Who Graphiti Works With
+- Brand, marketing, and insights teams
+- Large multinational QSR chains (as a research partner)
+- FMCG brands seeking share drivers
+
+### What Graphiti Is Not
+- Not analytics without researchers
+- Not a standalone-tools software house
+- Not unchecked AI
+
+---
+
+## 2. Qual at Scale & Quick Qual (https://graphitirt.com/qual-at-scale/)
+
+Qualitative research rebuilt for scale and traceability, powered by **Qualisense** (https://quali-sense.ai), an independent platform Graphiti helped start, and **Kiki**, a multilingual AI voice interviewer.
+
+### Key Capabilities
+- **Qual at scale**: Hundreds of depth interviews run concurrently by Kiki, speaking with respondents in their own language.
+- **Quick qual**: 20–50 depth interviews, moderated by AI or a senior human researcher, with a readout within days of fieldwork.
+- **Existing recordings**: Human-moderated interview recordings can also be analysed through the same pipeline.
+
+### Six-Step Workflow
+1. **Design the guide (Researchers)**: Set topics, probes, and comparison groups from the business question.
+2. **Reach the right people (Researchers)**: Distribute an interview link via SMS or email to a client list or panel—no scheduling required.
+3. **AI voice interviews (AI)**: Kiki conducts adaptive follow-up conversations in respondents' languages, hundreds at a time.
+4. **Six-stage analysis (AI)**: Automated pipeline mirroring a senior qualitative researcher's content plan.
+5. **Review every stage (Researchers)**: Researchers accept, edit, or reject any code or theme.
+6. **Synthesis matrix and readout (Researchers)**: Theme-by-group evidence matrix linking every cell back to verbatim quotes, paired with a readout.
+
+### Six-Stage Analysis Pipeline
+1. **Coding**: Tagging what each respondent said.
+2. **Theming**: Grouping codes into coherent themes.
+3. **Cross-theme**: Mapping links and tensions between themes.
+4. **Profiling**: Building a structured picture of each respondent.
+5. **Cohorts**: Comparing known respondent groups.
+6. **Segmentation**: Grouping similar respondents into segments.
+
+### Verified Proof Point
+- **200+ interviews** conducted by Graphiti's AI voice moderator via a link sent to lapsed customers.
+
+### Use Cases
+- Lapsed and churned customer studies (reasons sized across hundreds of interviews)
+- Concept, ad, and packaging reads before committing budget
+- Usage and attitude deep dives split by segment
+- Win/loss and customer satisfaction follow-ups
+- Regional and multilingual market comparisons in one study
+- Customer journeys and moments of friction
+
+---
+
+## 3. Marketing Mix Modelling — MMM (https://graphitirt.com/mmm/)
+
+Agentic AI econometric modelling engine that quantifies what moves market share, volume, or value—making mix modelling accessible to smaller brands and faster between large studies for larger advertisers.
+
+### How MMM Works
+1. **Bring your data (You and us)**: Typically 2–3 years of sales by city/region and SKU, plus distribution, pricing, media, and promotion spend (partial datasets can also be assessed).
+2. **Thousands of models (Agentic AI)**: AI agents build and test thousands of regression models across distribution, SKU, price, promotions, seasonality, and media.
+3. **Sense-check the drivers (Researchers)**: Researchers verify that every identified driver makes business sense.
+4. **Readout and actions (Researchers)**: Drivers of change, payoff thresholds, and recommended actions by city and SKU.
+
+### Timelines & Scope
+- **First read**: Delivered in days (full readout in about two weeks).
+- **Levers covered**: Distribution, SKU, price, promotions, media, and seasonality—not just media spend.
+
+### Verified Proof Point
+- **National FMCG study** (for a large national FMCG company):
+  - **18 cities**
+  - **119 SKUs**
+  - **12 quarters of data**
+  - **4,000+ regressions** (including robustness re-runs)
+  - **First output delivered in 3 days**
+
+### Business Questions Answered
+- What moved share, volume, or value last quarter?
+- Which levers matter most in each city and for each SKU?
+- How much distribution is needed before share responds?
+- Is a new launch performing, and why?
+- Where should the next rupee of media go?
+- Which price and promotion moves pay back?
+
+---
+
+## 4. Multimodal Research (https://graphitirt.com/multimodal-research/)
+
+Custom multi-method studies combining stated responses, observed physical and digital behaviour, and econometric modelling inside a single study so each source checks the others.
+
+### Five Research Modes Combined
+1. **Quant studies (Researcher + AI)**: Segmentation, usage and attitude studies, and product tests.
+2. **Qual, AI and human (AI + Researcher)**: AI voice interviews or quick qual with traceable evidence.
+3. **Observed in-store behaviour (Tech)**: Anonymous footfall and conversion measurement via Footfall tracking (no cameras).
+4. **Observed digital behaviour (Tech)**: Consent-based mobile apps built in-house to capture actual phone and app usage.
+5. **Modelling (Agentic AI)**: Linking market outcomes to the levers behind them.
+
+### Study Design Process
+1. **Start with the question**: Define the decision resting on the study.
+2. **Choose the modes**: Select only the methods needed to answer it.
+3. **Build what's missing**: In-house engineers build custom instruments when none exist.
+4. **Bring it together**: Synthesise one coherent story where sources cross-check one another.
+
+### Verified Experience Example
+- **Music-streaming study**: Combined qualitative and quantitative research with a custom **consent-based Android app** built by Graphiti's team to track real phone usage by time of day, revealing when people listened and how music and video streaming competed.
+
+### Use Cases
+- Closing the **say–do gap** (stated claims vs observed in-store or digital action)
+- Launch tracking across traffic, conversations, and sales drivers
+- Store and format layout tests using observed entry and conversion
+- Digital habits and moments by time of day
+
+---
+
+## 5. Footfall Tracking — In-Store Measurement (https://graphitirt.com/footfall-tracking/)
+
+Privacy-first physical retail measurement (related platform: https://gnetra.com) using a small in-store device near the entrance to turn anonymised mobile signals into weekly traffic funnels and zonal analytics.
+
+### Six Metrics Measured
+1. **Footfall**: Visitors in a period.
+2. **Pass-by opportunity**: People passing the storefront.
+3. **Entrants**: People coming inside the store.
+4. **Conversion**: Share of passers-by who enter.
+5. **Dwell time**: How long visitors stay.
+6. **Zonal analytics**: Traffic distribution by store zone.
+
+### Privacy-First by Design (Strict Guarantees)
+- Anonymised mobile signals only
+- **No cameras, no facial recognition**
+- **No personal identification of any kind** (no repeat-visitor tracking or PII)
+- Reported strictly as aggregate counts, rates, and times
+
+### Verified Pilot & Commercial Model
+- **Pilot**: A café chain in NCR—measured footfall across three stores against weather, showing heatwaves cut visits while western disturbances brought spikes.
+- **Target verticals**: Premium car dealerships (starting in Delhi NCR), cafés, retail chains, and physical retail research studies.
+- **Pricing**: Simple per-device structure—one-time setup plus a monthly fee per device; starts with a paid one-store pilot with agreed success measures.
+- *Note*: The showroom dashboard numbers displayed on the webpage are clearly labelled as sample figures for illustration only.
+
+---
+
+## 6. Frequently Asked Questions
+
+- **Q: Why do customers really leave, and how many feel that way?**
+  A: Qual at scale runs hundreds of multilingual AI voice depth interviews via Kiki, sized across cohorts and segments with every finding linked back to verbatim quotes and checked by researchers.
+- **Q: Can we get a read on a concept by next week?**
+  A: Quick qual runs 20–50 AI- or human-moderated interviews with a readout within days.
+- **Q: What actually moved our share last quarter?**
+  A: MMM uses agentic AI to test thousands of models across distribution, SKU, price, promotions, and media, providing a first read in days and full readout in about two weeks.
+- **Q: How do you handle the gap between what shoppers say in surveys and do in store?**
+  A: Multimodal research pairs stated feedback with anonymous in-store Footfall tracking (no cameras) and consent-based digital tracking apps.
+- **Q: What if standard research studies don't answer all our questions?**
+  A: Graphiti designs custom multi-method studies around the decision and builds custom software instruments in-house when none exist.

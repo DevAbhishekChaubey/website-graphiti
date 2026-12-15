@@ -1,0 +1,29 @@
+# Graphiti Research Technologies
+
+> AI-native market research company based in Gurgaon, India, pairing senior researchers with an in-house AI and software engineering team. Studies are designed around the business question with measured AI, traceable evidence, and researcher review at every step.
+
+Graphiti Research Technologies builds and applies research technology across four offerings: qualitative research at scale and quick qual, agentic AI marketing mix modelling (MMM), multimodal consumer research, and privacy-first anonymous in-store footfall tracking.
+
+## Main Pages
+
+- [Home](https://graphitirt.com/): Overview of Graphiti's AI-native market research approach ("Measured AI. Rigour intact."), five client questions, four offerings, and verified proof points.
+- [Qual at scale & Quick qual](https://graphitirt.com/qual-at-scale/): Hundreds of multilingual AI voice depth interviews via Kiki (or 20–50 quick qual interviews in days), six-stage content-plan analysis checked by researchers, with every finding linked to verbatim quotes.
+- [MMM (Marketing Mix Modelling)](https://graphitirt.com/mmm/): Agentic AI tests thousands of regression models across distribution, SKU, price, promotions, seasonality, and media—delivering a first read in days and a full readout in about two weeks.
+- [Multimodal research](https://graphitirt.com/multimodal-research/): Single-study designs combining quantitative surveys, AI and human qualitative interviews, observed in-store behaviour, observed digital behaviour via consent-based apps, and econometric modelling.
+- [Footfall tracking](https://graphitirt.com/footfall-tracking/): Privacy-first physical retail measurement counting pass-by opportunity, entrants, conversion, dwell time, and zonal traffic from anonymised mobile signals—no cameras, no facial recognition, no personal identification.
+- [About us](https://graphitirt.com/about/): Researchers (agency-side, client-side, engineering, business) working alongside an in-house software team; client focus across brand/insights teams, multinational QSR chains, and FMCG brands.
+
+## Full Documentation for AI Systems
+
+- [Complete Site Reference (llms-full.txt)](https://graphitirt.com/llms-full.txt): Full structured overview of offerings, methodology, proof points, privacy principles, and use cases across all pages.
+- [XML Sitemap](https://graphitirt.com/sitemap.xml): Canonical list of all public pages on graphitirt.com.
+
+## Related Platforms
+
+- [Qualisense](https://quali-sense.ai): Independent AI qualitative research platform that Graphiti helped start and runs its qualitative studies on.
+- [Gnetra](https://gnetra.com): Dedicated site for Graphiti's privacy-first in-store footfall tracking technology.
+
+## Contact
+
+- Website enquiries: Use the interactive lead inquiry form on [graphitirt.com](https://graphitirt.com/) (click "Bring us a question" or "Talk to us" on any page).
+- Location: Gurgaon, India.

@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
+import JsonLd from "@/components/JsonLd";
+import { buildPageMetadata, buildServiceJsonLd } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Footfall tracking \u00b7 Graphiti",
-};
+export const metadata: Metadata = buildPageMetadata("footfall");
 
 export default function Page() {
   return (
     <>
+      <JsonLd data={buildServiceJsonLd("footfall")} />
       <section className="u-071"><div className="hero-copy"><p className="eyebrow--accent">Footfall tracking · In-store measurement</p><h1 className="page-title">Behaviour as it happens, <span className="highlight">not as people claim it.</span></h1><p className="hero-lead">Footfall tracking counts who passes, enters and stays, from anonymised mobile signals. No cameras, no one identified.</p><div className="btn-row"><button type="button" className="btn btn--primary" data-open-lead>Discuss a pilot<span className="btn__arrow" aria-hidden="true">→</span></button><a href="#privacy" className="btn btn--ghost">How privacy works</a></div></div><div className="hero-art"><svg className="u-072" viewBox="0 0 460 320" role="img" aria-label="Illustration of a store floor plan with anonymous footfall paths from the street through the entrance to a dwell zone">
       <rect x="0" y="288" width="460" height="32" fill="#C7B08C"/>
       <rect x="40" y="30" width="380" height="240" rx="22" fill="#FFFFFF" stroke="#2A1B1D" strokeWidth="2"/>
