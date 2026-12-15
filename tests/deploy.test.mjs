@@ -66,9 +66,9 @@ function httpGet(port, reqPath) {
 
 test("GitHub Pages workflow is active at .github/workflows/deploy.yml and runs build, typecheck, and tests", () => {
   assert.equal(
-    fs.existsSync(path.join(ROOT, ".github", "workflows-mg")),
+    fs.existsSync(path.join(ROOT, "workflows")),
     false,
-    "Stale .github/workflows-mg directory should be removed once deploy.yml is active"
+    "Stray root workflows/ directory should not exist; keep workflows under .github/"
   );
 
   const workflow = readRoot(".github/workflows/deploy.yml");
@@ -79,6 +79,16 @@ test("GitHub Pages workflow is active at .github/workflows/deploy.yml and runs b
   assert.match(workflow, /run:\s*npx tsc --noEmit/);
   assert.match(workflow, /run:\s*npm test/);
   assert.match(workflow, /path:\s*out\b/);
+
+  const mirrorPath = path.join(ROOT, ".github", "workflows-mg", "deploy.yml");
+  if (fs.existsSync(mirrorPath)) {
+    const mirror = fs.readFileSync(mirrorPath, "utf8").replace(/\r\n/g, "\n");
+    assert.equal(
+      mirror,
+      workflow.replace(/\r\n/g, "\n"),
+      ".github/workflows-mg/deploy.yml must stay in sync with .github/workflows/deploy.yml"
+    );
+  }
 });
 
 test(".editorconfig and package.json match deployment and cross-platform standards", () => {
