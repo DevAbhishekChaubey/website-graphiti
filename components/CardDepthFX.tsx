@@ -34,17 +34,20 @@ export default function CardDepthFX() {
       card.dataset.fxBound = "1";
       card.classList.add("card-fx");
 
+      // Capture resting shadow once before any hover transforms occur.
+      const restingShadow = getComputedStyle(card).boxShadow;
       let frame = 0;
       let active = false;
-      let baseShadow = "";
 
-      const reset = () => {
+      const reset = (immediate = false) => {
         if (frame) {
           window.cancelAnimationFrame(frame);
           frame = 0;
         }
         active = false;
-        card.style.transition = "transform 260ms cubic-bezier(0.23,1,0.32,1), box-shadow 260ms cubic-bezier(0.23,1,0.32,1)";
+        card.style.transition = immediate
+          ? ""
+          : "transform 260ms cubic-bezier(0.23,1,0.32,1), box-shadow 260ms cubic-bezier(0.23,1,0.32,1)";
         card.style.transform = "";
         card.style.boxShadow = "";
         card.style.willChange = "";
@@ -52,8 +55,8 @@ export default function CardDepthFX() {
 
       const onEnter = () => {
         active = true;
-        baseShadow = getComputedStyle(card).boxShadow;
-        card.style.transition = "transform 140ms cubic-bezier(0.23,1,0.32,1), box-shadow 140ms cubic-bezier(0.23,1,0.32,1)";
+        card.style.transition =
+          "transform 140ms cubic-bezier(0.23,1,0.32,1), box-shadow 140ms cubic-bezier(0.23,1,0.32,1)";
         card.style.willChange = "transform, box-shadow";
       };
 
@@ -73,15 +76,15 @@ export default function CardDepthFX() {
           const shadowX = dx * 8;
           const shadowY = 12 + dy * 6;
           const liftShadow = `${shadowX.toFixed(1)}px ${shadowY.toFixed(1)}px 26px -10px rgba(42,27,29,0.20)`;
-          const base = baseShadow && baseShadow !== "none" ? baseShadow + ", " : "";
+          const base = restingShadow && restingShadow !== "none" ? restingShadow + ", " : "";
           card.style.transition = "transform 90ms linear, box-shadow 90ms linear";
           card.style.transform = `perspective(900px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) translate3d(0,-2px,0)`;
           card.style.boxShadow = `${base}${liftShadow}`;
         });
       };
 
-      const onLeave = () => reset();
-      const onPointerDown = () => reset(); // avoid sticky state on touch-emulation edge cases
+      const onLeave = () => reset(false);
+      const onPointerDown = () => reset(false);
 
       card.addEventListener("pointerenter", onEnter);
       card.addEventListener("pointermove", onMove);
@@ -93,15 +96,27 @@ export default function CardDepthFX() {
         card.removeEventListener("pointermove", onMove);
         card.removeEventListener("pointerleave", onLeave);
         card.removeEventListener("pointerdown", onPointerDown);
-        reset();
+        reset(true);
+        card.style.transition = "";
         card.classList.remove("card-fx");
         delete card.dataset.fxBound;
       });
     }
 
-    return () => {
-      for (const fn of cleanups) fn();
+    const teardownAll = () => {
+      while (cleanups.length > 0) {
+        cleanups.pop()?.();
+      }
+      reduceMotion.removeEventListener?.("change", onReduceChange);
     };
+
+    const onReduceChange = (e: MediaQueryListEvent) => {
+      if (e.matches) teardownAll();
+    };
+
+    reduceMotion.addEventListener?.("change", onReduceChange);
+
+    return teardownAll;
   }, [pathname]);
 
   return null;

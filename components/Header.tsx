@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 const navItems = [
   { href: "/qual-at-scale/", label: "Qual at scale", nav: "qual" },
@@ -15,6 +15,7 @@ const navItems = [
 export default function Header() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const headerRef = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
     setOpen(false);
@@ -27,16 +28,26 @@ export default function Header() {
     function onResize() {
       if (window.innerWidth > 960) setOpen(false);
     }
+    function onPointerDown(e: PointerEvent) {
+      const header = headerRef.current;
+      if (header && e.target instanceof Node && !header.contains(e.target)) {
+        setOpen(false);
+      }
+    }
     document.addEventListener("keydown", onKey);
     window.addEventListener("resize", onResize);
+    if (open) {
+      document.addEventListener("pointerdown", onPointerDown);
+    }
     return () => {
       document.removeEventListener("keydown", onKey);
       window.removeEventListener("resize", onResize);
+      document.removeEventListener("pointerdown", onPointerDown);
     };
-  }, []);
+  }, [open]);
 
   return (
-    <header className={`site-header${open ? " is-menu-open" : ""}`}>
+    <header ref={headerRef} className={`site-header${open ? " is-menu-open" : ""}`}>
       <Link className="site-header__logo" href="/" aria-label="Graphiti Research Technologies, home">
         <img src="/assets/img/graphiti-logo.png" alt="Graphiti Research Technologies" height={32} />
       </Link>

@@ -1,34 +1,39 @@
 "use client";
 
 import Script from "next/script";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef } from "react";
 
-const GRAPHITI = {
-  formId: "xqpqrlob",
-  formspreeEndpoint: "https://formspree.io/f/xqpqrlob",
-  fallbackEmail: "admin@graphitirt.com",
-};
-
+const FORMSPREE_ID = "xqpqrlob";
+const FORMSPREE_ENDPOINT = `https://formspree.io/f/${FORMSPREE_ID}`;
 const FORMSPREE_SDK_URL = "https://unpkg.com/@formspree/ajax@1";
+const FALLBACK_EMAIL_PARTS = ["admin", "graphitirt.com"] as const;
+
+function getFallbackEmail(): string {
+  return FALLBACK_EMAIL_PARTS.join("@");
+}
 
 type FormspreeQueueFn = ((...args: unknown[]) => void) & { q?: unknown[][] };
 
 declare global {
   interface Window {
-    GRAPHITI?: typeof GRAPHITI;
     formspree?: FormspreeQueueFn;
   }
 }
 
 export default function LeadModal() {
   const router = useRouter();
+  const pathname = usePathname();
   const routerRef = useRef(router);
   routerRef.current = router;
   const sdkReadyRef = useRef(false);
+  const closeRef = useRef<((restoreFocus?: boolean) => void) | null>(null);
 
   useEffect(() => {
-    const cfg = GRAPHITI;
+    closeRef.current?.(false);
+  }, [pathname]);
+
+  useEffect(() => {
     const _root = document.getElementById("lead");
     const _form = document.getElementById("lead-form") as HTMLFormElement | null;
     if (!_root || !_form) return;
@@ -69,14 +74,20 @@ export default function LeadModal() {
     const state: { product: string; lastFocus: Element | null } = { product: "", lastFocus: null };
     const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
+    function activeStepKey(): string {
+      return root.querySelector<HTMLElement>(".lead__step.is-active")?.getAttribute("data-step") || "1";
+    }
+
     function show(step: number | "done") {
+      const key = String(step);
       steps.forEach((s) => {
-        s.classList.toggle("is-active", s.getAttribute("data-step") === String(step));
+        s.classList.toggle("is-active", s.getAttribute("data-step") === key);
       });
       const n = step === "done" ? 3 : Number(step);
       dots.forEach((d, i) => {
         d.classList.toggle("is-on", i < n);
       });
+      root.setAttribute("aria-labelledby", `lead-title-${key}`);
       const first = root.querySelector<HTMLElement>(".lead__step.is-active button, .lead__step.is-active input");
       if (first) first.focus();
     }
@@ -101,14 +112,19 @@ export default function LeadModal() {
       show(1);
     }
 
-    function close() {
+    function close(restoreFocus = true) {
+      if (!root.classList.contains("is-open") && root.hidden) return;
       root.classList.remove("is-open");
       root.hidden = true;
       document.body.style.overflow = "";
       window.dispatchEvent(new Event("graphiti:lenis-start"));
-      const last = state.lastFocus as HTMLElement | null;
-      if (last && last.focus) last.focus();
+      if (restoreFocus) {
+        const last = state.lastFocus as HTMLElement | null;
+        if (last && last.focus) last.focus();
+      }
     }
+
+    closeRef.current = close;
 
     function validEmail() {
       return EMAIL_RE.test(emailIn.value.trim());
@@ -144,17 +160,18 @@ export default function LeadModal() {
     function completeSubmission() {
       form.reset();
       resetSubmitButton();
-      close();
+      close(false);
       routerRef.current.push("/thank-you/");
     }
 
     function showFailure() {
+      const fallbackEmail = getFallbackEmail();
       const fallback = document.getElementById("lead-fallback-email");
-      if (fallback) fallback.textContent = cfg.fallbackEmail || "";
+      if (fallback) fallback.textContent = fallbackEmail;
       const subject = encodeURIComponent("Enquiry: " + state.product);
       mailtoBtn.href =
         "mailto:" +
-        (cfg.fallbackEmail || "") +
+        fallbackEmail +
         "?subject=" +
         subject +
         "&body=" +
@@ -171,7 +188,7 @@ export default function LeadModal() {
       submitBtn.disabled = true;
       submitBtn.setAttribute("aria-busy", "true");
       submitBtn.textContent = "Sending…";
-      fetch(cfg.formspreeEndpoint, {
+      fetch(FORMSPREE_ENDPOINT, {
         method: "POST",
         headers: { Accept: "application/json" },
         body: new FormData(form),
@@ -197,7 +214,7 @@ export default function LeadModal() {
       form.dataset.fsInit = "true";
       formspree("initForm", {
         formElement: form,
-        formId: cfg.formId,
+        formId: FORMSPREE_ID,
         onSubmit: () => {
           errorBox.hidden = true;
           mailtoBtn.hidden = true;
@@ -217,12 +234,33 @@ export default function LeadModal() {
       });
     }
 
-    const onClose = () => close();
+    const onClose = () => close(true);
     const onBackdrop = (e: MouseEvent) => {
-      if (e.target === root) close();
+      if (e.target === root) close(true);
     };
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape" && root.classList.contains("is-open")) close();
+      if (!root.classList.contains("is-open")) return;
+      if (e.key === "Escape") {
+        close(true);
+        return;
+      }
+      if (e.key === "Tab") {
+        const focusables = Array.from(
+          root.querySelectorAll<HTMLElement>(
+            ".lead__close, .lead__step.is-active button:not([disabled]):not([hidden]), .lead__step.is-active a:not([hidden]), .lead__step.is-active input:not([type='hidden']):not([hidden])"
+          )
+        );
+        if (focusables.length === 0) return;
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
     };
     const onEmail = () => syncEmail();
     const onNext = () => {
@@ -232,13 +270,21 @@ export default function LeadModal() {
       show(3);
     };
     const onFormSubmit = (e: SubmitEvent) => {
-      if (!state.product || !validEmail()) {
+      const activeStep = activeStepKey();
+      if (activeStep === "2") {
+        e.preventDefault();
+        onNext();
+        return;
+      }
+      if (activeStep !== "3" || !state.product || !validEmail()) {
         e.preventDefault();
         return;
       }
       syncHiddenFields();
+      const isFormspreeReady =
+        sdkReadyRef.current || (typeof window.formspree === "function" && !window.formspree.q);
       // Prevent full-page native navigation if @formspree/ajax@1 hasn't finished loading or is blocked.
-      if (!sdkReadyRef.current) {
+      if (!isFormspreeReady) {
         e.preventDefault();
         submitWithFetchFallback();
       }
@@ -270,8 +316,7 @@ export default function LeadModal() {
 
     const backHandlers = backBtns.map((b) => {
       const handler = () => {
-        const active = root.querySelector(".lead__step.is-active")?.getAttribute("data-step");
-        show(active === "3" ? 2 : 1);
+        show(activeStepKey() === "3" ? 2 : 1);
       };
       b.addEventListener("click", handler);
       return { el: b, handler };
@@ -294,9 +339,11 @@ export default function LeadModal() {
     form.addEventListener("submit", onFormSubmit, true);
     mailtoBtn.addEventListener("click", onMailto);
 
-    window.GRAPHITI = cfg;
-
     return () => {
+      closeRef.current = null;
+      if (root.classList.contains("is-open")) {
+        close(false);
+      }
       document.removeEventListener("click", onDocClick);
       closeBtns.forEach((b) => b.removeEventListener("click", onClose));
       productHandlers.forEach(({ el, handler }) => el.removeEventListener("click", handler));
@@ -326,7 +373,7 @@ export default function LeadModal() {
         <form
           className="lead__box"
           id="lead-form"
-          action={GRAPHITI.formspreeEndpoint}
+          action={FORMSPREE_ENDPOINT}
           method="POST"
           data-lead-form
         >
@@ -364,7 +411,7 @@ export default function LeadModal() {
           </section>
 
           <section className="lead__step" data-step="2">
-            <h2 className="lead__title">Where can we reach you?</h2>
+            <h2 className="lead__title" id="lead-title-2">Where can we reach you?</h2>
             <label className="lead__field">
               Email ID
               <input
@@ -403,7 +450,7 @@ export default function LeadModal() {
           </section>
 
           <section className="lead__step" data-step="3">
-            <h2 className="lead__title">Your message</h2>
+            <h2 className="lead__title" id="lead-title-3">Your message</h2>
             <div className="lead__message">
               Hi, I am interested in <b id="lead-product"></b>. Please mail me at <b id="lead-email-out"></b> or call me at{" "}
               <input
@@ -440,7 +487,7 @@ export default function LeadModal() {
           </section>
 
           <section className="lead__step" data-step="done">
-            <h2 className="lead__title">Thank you.</h2>
+            <h2 className="lead__title" id="lead-title-done">Thank you.</h2>
             <p id="lead-done-text">We’ve got your message and will get back to you soon.</p>
             <div className="lead__actions">
               <button type="button" className="lead__btn" data-lead-close>

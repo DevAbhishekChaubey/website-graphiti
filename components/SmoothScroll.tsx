@@ -1,15 +1,13 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
+import { usePathname } from "next/navigation";
 import Lenis from "lenis";
 
-declare global {
-  interface Window {
-    __lenis?: Lenis;
-  }
-}
-
 export default function SmoothScroll() {
+  const pathname = usePathname();
+  const lenisRef = useRef<Lenis | null>(null);
+
   useEffect(() => {
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     if (reduceMotion.matches) return;
@@ -24,42 +22,66 @@ export default function SmoothScroll() {
       touchMultiplier: 1,
       anchors: { offset: -90 },
       prevent: (node: HTMLElement) =>
-        !!node.closest?.('.lead, .lead__box, .u-021, [data-lenis-prevent]'),
+        !!node.closest?.(".lead, .lead__box, .u-021, [data-lenis-prevent]"),
     });
 
-    window.__lenis = lenis;
+    lenisRef.current = lenis;
+    let rafId = 0;
+    let destroyed = false;
 
-    // Handle direct/hash navigation after mount (static export / client nav).
     if (window.location.hash) {
       const target = window.location.hash;
-      // Defer so layout/images settle.
-      requestAnimationFrame(() => {
-        try { lenis.scrollTo(target, { offset: -90, immediate: false }); } catch {}
+      rafId = window.requestAnimationFrame(() => {
+        rafId = 0;
+        if (destroyed) return;
+        try {
+          lenis.scrollTo(target, { offset: -90, immediate: false });
+        } catch {}
       });
     }
 
-    const onReduceChange = (e: MediaQueryListEvent) => {
-      if (e.matches) {
-        lenis.destroy();
-        if (window.__lenis === lenis) delete window.__lenis;
-      }
+    const stop = () => {
+      if (!destroyed) lenis.stop();
+    };
+    const start = () => {
+      if (!destroyed) lenis.start();
     };
 
-    // Modal/background scroll lock compatibility.
-    const stop = () => lenis.stop();
-    const start = () => lenis.start();
-    window.addEventListener("graphiti:lenis-stop", stop);
-    window.addEventListener("graphiti:lenis-start", start);
-    reduceMotion.addEventListener?.("change", onReduceChange);
-
-    return () => {
+    const teardown = () => {
+      if (destroyed) return;
+      destroyed = true;
+      if (rafId) {
+        window.cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
       window.removeEventListener("graphiti:lenis-stop", stop);
       window.removeEventListener("graphiti:lenis-start", start);
       reduceMotion.removeEventListener?.("change", onReduceChange);
       lenis.destroy();
-      if (window.__lenis === lenis) delete window.__lenis;
+      if (lenisRef.current === lenis) {
+        lenisRef.current = null;
+      }
     };
+
+    const onReduceChange = (e: MediaQueryListEvent) => {
+      if (e.matches) teardown();
+    };
+
+    window.addEventListener("graphiti:lenis-stop", stop);
+    window.addEventListener("graphiti:lenis-start", start);
+    reduceMotion.addEventListener?.("change", onReduceChange);
+
+    return teardown;
   }, []);
+
+  useEffect(() => {
+    const lenis = lenisRef.current;
+    if (!lenis) return;
+    if (!window.location.hash) {
+      lenis.scrollTo(0, { immediate: true });
+    }
+    lenis.resize();
+  }, [pathname]);
 
   return null;
 }
