@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import { useRouter } from "next/navigation";
 
 const GRAPHITI = {
   formspreeEndpoint: "https://formspree.io/f/xqpqrlob",
@@ -8,6 +9,7 @@ const GRAPHITI = {
 };
 
 export default function LeadModal() {
+  const router = useRouter();
   useEffect(() => {
     const cfg = GRAPHITI;
     const _root = document.getElementById("lead");
@@ -43,6 +45,8 @@ export default function LeadModal() {
       errorBox.hidden = true;
       mailtoBtn.hidden = true;
       submitBtn.hidden = false;
+      submitBtn.disabled = false;
+      submitBtn.removeAttribute("aria-busy");
       submitBtn.textContent = "Submit";
       root.hidden = false;
       root.classList.add("is-open");
@@ -81,7 +85,7 @@ export default function LeadModal() {
       mailtoBtn.href = "mailto:" + (cfg.fallbackEmail || "") + "?subject=" + subject + "&body=" + encodeURIComponent(messageText());
       errorBox.hidden = false;
       mailtoBtn.hidden = false;
-      submitBtn.hidden = true;
+      submitBtn.hidden = false;
     }
 
     function submit() {
@@ -92,7 +96,9 @@ export default function LeadModal() {
         showFailure();
         return;
       }
+      errorBox.hidden = true;
       submitBtn.disabled = true;
+      submitBtn.setAttribute("aria-busy", "true");
       submitBtn.textContent = "Sending…";
       fetch(endpoint, {
         method: "POST",
@@ -109,11 +115,13 @@ export default function LeadModal() {
         })
       }).then(function (res) {
         if (!res.ok) throw new Error("Formspree " + res.status);
-        show("done");
+        close();
+        router.push("/thank-you/");
       }).catch(function () {
         showFailure();
       }).then(function () {
         submitBtn.disabled = false;
+        submitBtn.removeAttribute("aria-busy");
         submitBtn.textContent = "Submit";
       });
     }
@@ -215,7 +223,7 @@ export default function LeadModal() {
             Hi, I am interested in <b id="lead-product"></b>. Please mail me at <b id="lead-email-out"></b> or call me at{" "}
             <input className="lead__phone" type="tel" id="lead-phone" placeholder="phone number" aria-label="Phone number" autoComplete="tel" />.
           </div>
-          <p className="lead__error" id="lead-error" hidden>
+          <p className="lead__error" id="lead-error" role="alert" aria-live="assertive" hidden>
             We couldn’t send this just now. Please email us at <b id="lead-fallback-email"></b>, or use the button below to open your email app with the message ready.
           </p>
           <div className="lead__actions">
