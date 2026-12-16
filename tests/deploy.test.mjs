@@ -113,7 +113,7 @@ test(".editorconfig and package.json match deployment and cross-platform standar
 
 test("out/ includes CNAME, .nojekyll, and zero broken internal links or local assets", () => {
   const cname = readOut("CNAME").replace(/\r\n/g, "\n");
-  assert.equal(cname, "dev.graphitirt.com\n", "out/CNAME must equal dev.graphitirt.com with trailing newline");
+  assert.equal(cname, "graphitirt.com\n", "out/CNAME must equal graphitirt.com with trailing newline");
   assert.ok(fs.existsSync(path.join(OUT_DIR, ".nojekyll")), "out/.nojekyll must exist for GitHub Pages");
 
   for (const page of HTML_PAGES) {

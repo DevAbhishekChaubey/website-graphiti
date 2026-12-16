@@ -35,5 +35,5 @@ The 3-step lead modal ([components/LeadModal.tsx](components/LeadModal.tsx)) sub
 
 1. Push or merge to `main` (or run **Deploy to GitHub Pages** manually via `workflow_dispatch`).
 2. CI runs `npm ci` → `npm run build` → `npx tsc --noEmit` → `npm test`, then uploads `out/` and deploys to GitHub Pages.
-3. Custom domain is configured in `public/CNAME` (currently `dev.graphitirt.com` for staging; switch to `graphitirt.com` when cutting over to production).
+3. Custom domain is configured in `public/CNAME` (`graphitirt.com`).
 4. SEO canonical URLs default to `https://graphitirt.com` and can be overridden at build time with `NEXT_PUBLIC_SITE_URL`.
