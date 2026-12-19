@@ -3,7 +3,10 @@ import type { Metadata } from "next";
 export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://graphitirt.com").replace(/\/+$/, "");
 export const SITE_NAME = "Graphiti Research Technologies";
 export const BRAND_SHORT = "Graphiti";
-export const OG_IMAGE_PATH = "/assets/img/graphiti-logo.png";
+export const OG_IMAGE_PATH = "/assets/img/og-image.png"; // 1200x630 share card, logo kept inside the centre square for square-cropped previews
+export const OG_IMAGE_WIDTH = 1200;
+export const OG_IMAGE_HEIGHT = 630;
+export const LOGO_PATH = "/assets/img/graphiti-logo.png";
 
 export type RouteKey =
   | "home"
@@ -246,14 +249,14 @@ export function buildRootMetadata(): Metadata {
       images: [
         {
           url: ogImage,
-          width: 900,
-          height: 175,
+          width: OG_IMAGE_WIDTH,
+          height: OG_IMAGE_HEIGHT,
           alt: SITE_NAME,
         },
       ],
     },
     twitter: {
-      card: "summary",
+      card: "summary_large_image",
       title: home.title,
       description: home.description,
       images: [ogImage],
@@ -289,14 +292,14 @@ export function buildPageMetadata(routeKey: RouteKey): Metadata {
       images: [
         {
           url: ogImage,
-          width: 900,
-          height: 175,
+          width: OG_IMAGE_WIDTH,
+          height: OG_IMAGE_HEIGHT,
           alt: route.title,
         },
       ],
     },
     twitter: {
-      card: "summary",
+      card: "summary_large_image",
       title: route.title,
       description: route.description,
       images: [ogImage],
@@ -319,7 +322,7 @@ export function buildGlobalJsonLd() {
         url: `${SITE_URL}/`,
         logo: {
           "@type": "ImageObject",
-          url: `${SITE_URL}${OG_IMAGE_PATH}`,
+          url: `${SITE_URL}${LOGO_PATH}`,
           width: 900,
           height: 175,
         },

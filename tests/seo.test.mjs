@@ -52,6 +52,27 @@ function extractJsonLdObjects(html) {
   return nodes;
 }
 
+test("social share image is a sharp 1200x630 PNG whose declared size matches the file", () => {
+  const OG_IMAGE_URL = `${SITE_URL}/assets/img/og-image.png`;
+  const MAX_BYTES = 300 * 1024; // WhatsApp skips thumbnails larger than ~300 KB
+  const imagePath = path.join(OUT_DIR, "assets/img/og-image.png");
+  assert.ok(fs.existsSync(imagePath), "out/assets/img/og-image.png must be exported");
+
+  const png = fs.readFileSync(imagePath);
+  assert.equal(png.readUInt32BE(16), 1200, "og-image.png width");
+  assert.equal(png.readUInt32BE(20), 630, "og-image.png height");
+  assert.ok(png.length <= MAX_BYTES, `og-image.png must be <= 300 KB (got ${png.length})`);
+
+  for (const route of ROUTES) {
+    const head = getHead(readOut(route.file));
+    assert.equal(extractMeta(head, "property", "og:image"), OG_IMAGE_URL, `${route.path} og:image`);
+    assert.equal(extractMeta(head, "property", "og:image:width"), "1200", `${route.path} og:image:width`);
+    assert.equal(extractMeta(head, "property", "og:image:height"), "630", `${route.path} og:image:height`);
+    assert.equal(extractMeta(head, "name", "twitter:image"), OG_IMAGE_URL, `${route.path} twitter:image`);
+    assert.equal(extractMeta(head, "name", "twitter:card"), "summary_large_image", `${route.path} twitter:card`);
+  }
+});
+
 test("robots.txt allows search and AI crawlers and declares sitemap", () => {
   const robots = readOut("robots.txt");
   assert.match(robots, /User-agent:\s*\*/i);
